@@ -2303,7 +2303,7 @@ h2 {
             </div>
           </div>
           <div class="rankCard"></div>
-          <p class="versionNote">Version 6 · Dec 3, 2026 · by Richard Lolla</p>
+          <p class="versionNote">Version 7 · Dec 3, 2026 · by Richard Lolla</p>
         </div>
       </div>
     </section>
@@ -5666,7 +5666,7 @@ document.addEventListener('game:sweep', () => {
 const shareResult = () => {
   const s = goalStatus();
   const stars = game.kind === 'free' ? '' : "".concat('★'.repeat(starsFor(movesMade(), secondsElapsed())), " ");
-  const text = ["GERRYMANDER: ".concat(game.title, " ").concat(stars).trim(), "I made ".concat(PARTY[game.goal.party].name, " (").concat(pct(game.goal.party), " of voters) win ").concat(s.results[game.goal.party], " of ").concat(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].numDistricts, " districts in ").concat(movesMade(), " moves."), 'Same voters, different lines, different winner. Can you beat it?', 'https://persola.github.io/gerrymandering-game/arcade.html'].join('\n');
+  const text = ["GERRYMANDER: ".concat(game.title, " ").concat(stars).trim(), "I made ".concat(PARTY[game.goal.party].name, " (").concat(pct(game.goal.party), " of voters) win ").concat(s.results[game.goal.party], " of ").concat(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].numDistricts, " districts in ").concat(movesMade(), " moves."), 'Same voters, different lines, different winner. Can you beat it?', 'https://richardlolla.github.io/gerrymander/'].join('\n');
   let embedded = false;
   try {
     embedded = window.top !== window.self;

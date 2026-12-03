@@ -2278,6 +2278,62 @@ h2 {
   color: rgba(21, 18, 31, 0.6);
 }
 
+/* share menu on the win screen */
+.shareMenu {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: #f4f1ff;
+}
+
+.shareTitle {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.shareOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.shareOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.shareOption:hover {
+  background: var(--sun);
+}
+
+.shareGmail {
+  background: #fff1ef;
+}
+
+.shareNote {
+  font-size: 13px;
+  margin: 8px 0 0;
+  color: #4d4760;
+}
+
+.shareClose {
+  min-height: 32px;
+}
+
 </style>
     <style class="dynamicStyleEl"></style>
   </head>
@@ -2303,7 +2359,7 @@ h2 {
             </div>
           </div>
           <div class="rankCard"></div>
-          <p class="versionNote">Version 7 · Dec 3, 2026 · by Richard Lolla</p>
+          <p class="versionNote">Version 8 · Dec 3, 2026 · by Richard Lolla</p>
         </div>
       </div>
     </section>
@@ -2418,6 +2474,17 @@ h2 {
           <button class="chip winReplay">Replay</button>
           <button class="chip winShare">Share</button>
           <button class="chip winMenu">Menu</button>
+        </div>
+        <div class="shareMenu hidden">
+          <div class="shareTitle">Share your result</div>
+          <div class="shareOptions">
+            <a class="shareOption shareGmail" target="_blank" rel="noopener">Gmail</a>
+            <a class="shareOption shareMail">Email app</a>
+            <button class="shareOption shareApps hidden">Text &amp; more</button>
+            <button class="shareOption shareCopy">Copy</button>
+          </div>
+          <p class="shareNote">Gmail opens a new email in your browser. "Email app" uses your phone or computer's mail app (Outlook, Apple Mail...).</p>
+          <button class="linkButton shareClose">Close</button>
         </div>
       </div>
     </div>
@@ -5418,6 +5485,9 @@ const startGame = cfg => {
     ...cfg,
     goal,
     done: false,
+    finalSeats: undefined,
+    finalMoves: undefined,
+    finalSeconds: undefined,
     undoUsed: false,
     comboBadgeChecked: false
   };
@@ -5501,6 +5571,8 @@ const finish = () => {
   game.done = true;
   document.body.classList.add('gameDone'); // freeze the map
   game.finalSeats = goalStatus().results[game.goal.party];
+  game.finalMoves = movesMade();
+  game.finalSeconds = secondsElapsed();
   clearInterval(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].timerInterval);
   const moves = movesMade();
   const seconds = secondsElapsed();
@@ -5602,6 +5674,7 @@ const showWin = _ref => {
   $('.factText').textContent = game.fact || '';
   const hasNext = isMission && game.index < _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length - 1;
   $('.winNext').textContent = hasNext ? 'Next mission' : isMission ? 'All missions' : 'Play again';
+  $('.shareMenu').classList.add('hidden');
   showOverlay('winOverlay');
   (0,_arcade_confetti__WEBPACK_IMPORTED_MODULE_17__["default"])();
   $$('.winStars .star').forEach((s, i) => {
@@ -5663,26 +5736,58 @@ document.addEventListener('game:sweep', () => {
 });
 
 // ---------- share ----------
-const shareResult = () => {
-  const s = goalStatus();
-  const stars = game.kind === 'free' ? '' : "".concat('★'.repeat(starsFor(movesMade(), secondsElapsed())), " ");
-  const text = ["GERRYMANDER: ".concat(game.title, " ").concat(stars).trim(), "I made ".concat(PARTY[game.goal.party].name, " (").concat(pct(game.goal.party), " of voters) win ").concat(s.results[game.goal.party], " of ").concat(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].numDistricts, " districts in ").concat(movesMade(), " moves."), 'Same voters, different lines, different winner. Can you beat it?', 'https://richardlolla.github.io/gerrymander/'].join('\n');
+const GAME_LINK = 'https://richardlolla.github.io/gerrymander/';
+
+// The result message, using the numbers from the moment the goal was reached.
+const shareMessage = () => {
+  const moves = game.finalMoves !== undefined ? game.finalMoves : movesMade();
+  const seconds = game.finalSeconds !== undefined ? game.finalSeconds : secondsElapsed();
+  const stars = game.kind === 'free' ? '' : "".concat('★'.repeat(starsFor(moves, seconds)));
+  const seats = game.finalSeats !== undefined ? game.finalSeats : goalStatus().results[game.goal.party];
+  const party = PARTY[game.goal.party].name;
+  const daily = game.kind === 'daily';
+  const subject = daily ? "I beat today's Gerrymander Daily Challenge (".concat(game.key, "). Can you?") : "I gerrymandered a map in \"".concat(game.title, "\". Can you beat it?");
+  const body = [daily ? "Gerrymander Daily Challenge, ".concat(game.key, " ").concat(stars) : "GERRYMANDER: ".concat(game.title, " ").concat(stars).trim(), '', "I made ".concat(party, " (").concat(pct(game.goal.party), " of voters) win ").concat(seats, " of ").concat(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].numDistricts, " districts ") + "in ".concat(moves, " moves and ").concat(fmtTime(seconds), "."), daily ? 'Everyone gets the same map today. Can you beat my moves and time?' : 'Can you beat it?', '', 'Same voters, different lines, different winner. Play free on any phone or computer:', GAME_LINK].join('\n');
+  return {
+    subject,
+    body
+  };
+};
+const renderShareMenu = () => {
+  const _shareMessage = shareMessage(),
+    subject = _shareMessage.subject,
+    body = _shareMessage.body;
+  const enc = encodeURIComponent;
+  $('.shareGmail').href = "https://mail.google.com/mail/?view=cm&fs=1&su=".concat(enc(subject), "&body=").concat(enc(body));
+  $('.shareMail').href = "mailto:?subject=".concat(enc(subject), "&body=").concat(enc(body));
   let embedded = false;
   try {
     embedded = window.top !== window.self;
   } catch (e) {
     embedded = true;
   }
-  if (!embedded && navigator.share && navigator.maxTouchPoints > 0) {
-    navigator.share({
-      text
-    }).catch(() => null);
-    return;
-  }
+  // the phone's own share sheet (Messages, WhatsApp, Instagram...) when available
+  $('.shareApps').classList.toggle('hidden', !(navigator.share && !embedded));
+  $('.shareMenu').classList.remove('hidden');
+};
+const shareWithApps = () => {
+  const _shareMessage2 = shareMessage(),
+    subject = _shareMessage2.subject,
+    body = _shareMessage2.body;
+  navigator.share({
+    title: subject,
+    text: body
+  }).catch(() => null);
+};
+const copyShare = () => {
+  const _shareMessage3 = shareMessage(),
+    subject = _shareMessage3.subject,
+    body = _shareMessage3.body;
+  const text = "".concat(subject, "\n\n").concat(body);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => toast('Copied! Paste it in a text or your story.'), () => toast('Sharing isn\'t available here.'));
+    navigator.clipboard.writeText(text).then(() => toast('Copied! Paste it in an email, text or your story.'), () => toast('Copying isn\'t available here.'));
   } else {
-    toast('Sharing isn\'t available here.');
+    toast('Copying isn\'t available here.');
   }
 };
 
@@ -5693,6 +5798,7 @@ const freeSettings = {
 };
 document.body.addEventListener('click', e => {
   const t = e.target.closest('button, a.gameButton');
+  // (share links like Gmail are plain links and open on their own)
   if (!t) {
     return;
   }
@@ -5779,7 +5885,13 @@ document.body.addEventListener('click', e => {
       startGame(game);
     }
   } else if (t.matches('.winShare')) {
-    shareResult();
+    renderShareMenu();
+  } else if (t.matches('.shareApps')) {
+    shareWithApps();
+  } else if (t.matches('.shareCopy')) {
+    copyShare();
+  } else if (t.matches('.shareClose')) {
+    $('.shareMenu').classList.add('hidden');
   } else if (t.matches('.resetProgress')) {
     if (t.dataset.confirm) {
       (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.resetProgress)();

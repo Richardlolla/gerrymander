@@ -533,7 +533,9 @@ h2 {
 
 .districtTitle {
   height: 22px;
-  color: var(--bg-color);
+  color: #000;
+  font-weight: bold;
+  outline: 1px solid rgba(0, 0, 0, 0.35);
   margin: 0 auto 10px auto;
   padding: 6px 4px 6px 4px;
   line-height: 10px;
@@ -1002,9 +1004,263 @@ h2 {
   right: 2px;
   bottom: 2px;
   left: 2px;
-  border: 2px dashed rgba(255, 255, 255, 0.9);
+  border: 2px dashed rgba(0, 0, 0, 0.55);
   border-radius: 4px;
   pointer-events: none;
+}
+
+.lineTip {
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+}
+
+/* ---------- "How to get a majority" guide ---------- */
+.guideButton {
+  grid-column: 1 / -1;
+}
+
+.guideInline {
+  font: inherit;
+  font-size: 15px;
+  margin: 2px 4px 2px 0;
+  padding: 4px 10px;
+  border: 2px solid #445;
+  border-radius: 99px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.guideOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(20, 18, 30, 0.6);
+}
+
+.guideOverlay.open {
+  display: flex;
+}
+
+.guideCard {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  background: #fff;
+  color: #111;
+  border: 3px solid #222;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #222;
+  padding: 16px 20px;
+  font-size: 16px;
+}
+
+.guideHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guideHead h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.guideClose {
+  font-size: 30px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.guideTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.guideTab {
+  font: inherit;
+  font-weight: bold;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid #222;
+  border-radius: 99px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.guideTab.on {
+  background: #222;
+  color: #fff;
+}
+
+.guideBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.guideBoard {
+  display: grid;
+  grid-template-columns: repeat(5, 52px);
+  grid-template-rows: repeat(5, 52px);
+  border-radius: 6px;
+}
+
+.guideCell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.guideCell .voterAffiliation {
+  width: 34px;
+  height: 34px;
+}
+
+.guideBadge {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 2px solid #222;
+  font-weight: bold;
+  font-size: 14px;
+  background: #fff;
+  white-space: nowrap;
+  animation: guideBadgeIn 0.6s ease 0.4s backwards;
+}
+
+.party0Badge { background: #ffd9ad; }
+.party1Badge { background: #bfe5c7; }
+
+@keyframes guideBadgeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+}
+
+.guideStepTitle {
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.guideScore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 18px;
+}
+
+.guideSeat {
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+
+.guideSeat b {
+  font-size: 22px;
+}
+
+.party0Seat { background: #fdebd5; }
+.party1Seat { background: #dcf0e0; }
+
+.guideWasted {
+  width: 100%;
+  font-size: 15px;
+}
+
+.guideCaption {
+  line-height: 1.45;
+  min-height: 5.5em;
+}
+
+.guideControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.guideControls button {
+  font: inherit;
+  font-weight: bold;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 2px solid #222;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.guideControls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.guidePlay {
+  background: #ffe07a !important;
+}
+
+.guideDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.guideDot.on {
+  background: #222;
+}
+
+.guideNote {
+  font-size: 14px;
+  color: #555;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 640px) {
+  .guideBody {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .guideBoard {
+    grid-template-columns: repeat(5, 46px);
+    grid-template-rows: repeat(5, 46px);
+  }
+
+  .guideCell .voterAffiliation {
+    width: 30px;
+    height: 30px;
+  }
+
+  .guideHead h2 {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideCell { transition: none; }
+  .guideBadge { animation: none; }
 }
 
 </style>
@@ -2334,6 +2590,13 @@ h2 {
   min-height: 32px;
 }
 
+/* guide in the arcade style */
+.arcade .guideCard { font-family: inherit; border-color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.arcade .guideHead h2 { font-family: "Bungee", sans-serif; font-weight: 400; }
+.arcade .guideTab.on { background: var(--pink); border-color: var(--ink); }
+.guideLinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.arcade .hudButtons .guideButton { grid-column: 1 / -1; }
+
 </style>
     <style class="dynamicStyleEl"></style>
   </head>
@@ -2356,10 +2619,11 @@ h2 {
             <div class="smallButtons">
               <button class="chip" data-go="badges">Badges <span class="badgeCount"></span></button>
               <button class="chip" data-go="learn">How it works</button>
+              <button class="chip openGuide">How to get a majority</button>
             </div>
           </div>
           <div class="rankCard"></div>
-          <p class="versionNote">Version 8 · Dec 3, 2026 · by Richard Lolla</p>
+          <p class="versionNote">Version 9 · Dec 3, 2026 · by Richard Lolla</p>
         </div>
       </div>
     </section>
@@ -2423,12 +2687,18 @@ h2 {
           districts so they lose everywhere) and <b>packing</b> (cramming them into a few districts
           they win by a mile, wasting their extra votes).
         </p>
+        <p class="guideLinks">
+          <button class="chip openGuide">&#9654; How to get a majority</button>
+          <button class="chip openGuide" data-lesson="packing">Packing</button>
+          <button class="chip openGuide" data-lesson="cracking">Cracking</button>
+          <button class="chip openGuide" data-lesson="wasted">Wasted votes</button>
+        </p>
         <h3>Same 25 voters, three maps</h3>
         <div id="exampleMaps"></div>
         <h3>How to play</h3>
         <ol class="learnSteps">
           <li>Click or tap a voter to pick their district. The bar under the map shows which district you're growing.</li>
-          <li>Drag from your district into neighbors (or tap them) to pull those voters in. Voters you can take have a dashed outline. On a phone, swipe anywhere else to scroll, and pinch to zoom.</li>
+          <li>Drag from your district into neighbors (or click them) to pull those voters in. Voters you can take have a dashed outline. On a phone: tap to pick a district, then <b>double-tap</b> an outlined voter to capture it. Swipe elsewhere to scroll; pinch to zoom.</li>
           <li>Districts must stay about the same size (within 15%), or they turn striped and don't count. If your district is full, give some of its voters to a neighbor first.</li>
           <li>Hit the mission goal. Fewer moves and less time earn more stars.</li>
         </ol>
@@ -2531,6 +2801,7 @@ h2 {
           <a href="#" class="gameButton undoButton">Undo</a>
           <a href="#" class="gameButton restartButton">Restart</a>
           <a href="#" class="gameButton hintButton">Hint</a>
+          <a href="#" class="gameButton openGuide guideButton">How to get a majority</a>
         </div>
         <div class="hudRank"></div>
         <!-- used by the shared game engine; hidden in this edition -->
@@ -2741,7 +3012,7 @@ __webpack_require__.r(__webpack_exports__);
   par: 10,
   parTime: 90,
   brief: 'Voters are split 50/50. Redraw the lines so Green wins 3 of the 4 districts.',
-  tip: 'Press on a district and drag into its neighbors to take their voters.',
+  tip: 'Press on a district and drag into its neighbors to take their voters. On a phone, tap a district, then double-tap an outlined voter to capture it.',
   fact: 'Gerrymandering is named after Massachusetts Governor Elbridge Gerry. In 1812 he signed off on a district map critics said looked like a salamander: a "Gerry-mander."'
 }, {
   id: 'm2',
@@ -3323,7 +3594,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
+/* harmony import */ var _count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../count-logic/result-from-district-count */ "./src/count-logic/result-from-district-count.js");
 /* harmony import */ var _data_assignable_class__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../data/assignable-class */ "./src/data/assignable-class.js");
 /* harmony import */ var _style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
 
@@ -3332,13 +3603,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = (($, appState, mapConfig) => {
   let styleText = ":root { --party0: ".concat(appState.partyColors[0], "; --party1: ").concat(appState.partyColors[1], "; }\n");
   for (let distId = 0; distId < mapConfig.numDistricts; distId++) {
-    styleText += (0,_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_2__["default"])(distId, appState.invalidHeadcountDistrictIds.includes(distId));
+    const count = appState.districtCounts[distId];
+    styleText += (0,_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_2__["default"])(distId, appState.invalidHeadcountDistrictIds.includes(distId), count ? (0,_count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__["default"])(count) : 'tie');
   }
   styleText += "\n.party0 { background-color: ".concat(appState.partyColors[0], "; }");
   styleText += "\n.party1 { background-color: ".concat(appState.partyColors[1], "; }");
   if (appState.selectedDistrictId !== null) {
-    styleText += "\n      #map .voterSlot.district-".concat(appState.selectedDistrictId, ",\n      #map .voterSlot.canJoin {\n        touch-action: none; /* a finger here takes voters instead of scrolling */\n      }\n      #map .district-").concat(appState.selectedDistrictId, " {\n        box-shadow: inset 0 0 0 calc(var(--cell) / 20) rgba(255, 255, 255, 0.75);\n      }\n    ");
-    styleText += "\n      .".concat(_data_assignable_class__WEBPACK_IMPORTED_MODULE_1__["default"], " {\n        background-image: none;\n        background-color: #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][appState.selectedDistrictId], ";\n      }\n    ");
+    styleText += "\n      #map .voterSlot.district-".concat(appState.selectedDistrictId, ",\n      #map .voterSlot.canJoin {\n        touch-action: none; /* a finger here takes voters instead of scrolling */\n      }\n      #map .district-").concat(appState.selectedDistrictId, " {\n        box-shadow: inset 0 0 0 calc(var(--cell) / 18) rgba(58, 134, 255, 0.55);\n      }\n    ");
+    styleText += "\n      .".concat(_data_assignable_class__WEBPACK_IMPORTED_MODULE_1__["default"], " {\n        background-image: none;\n        background-color: #fff6b0; /* preview: this voter can join */\n      }\n    ");
   }
   const oldStyleEl = $('.dynamicStyleEl');
   let newStyleEl = document.createElement('style');
@@ -3356,15 +3628,23 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
-/* harmony import */ var _style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style-renderers/cursor-style */ "./src/dynamic-styles/style-renderers/cursor-style.js");
+/* harmony import */ var _count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../count-logic/result-from-district-count */ "./src/count-logic/result-from-district-count.js");
+/* harmony import */ var _style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
+/* harmony import */ var _style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style-renderers/cursor-style */ "./src/dynamic-styles/style-renderers/cursor-style.js");
 
 
+
+
+// The arrow shows the selected district's fill (its majority's light color).
+const tintOf = (appState, distId) => {
+  const count = appState.districtCounts[distId];
+  return (_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__.DISTRICT_TINT[count ? (0,_count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__["default"])(count) : 'tie'] || '#ffffff').slice(1);
+};
 /* harmony default export */ __webpack_exports__["default"] = (($, appState) => {
   const emptyColor = 'ffffff';
-  const mainColor = appState.selectedDistrictId === null ? emptyColor : _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][appState.selectedDistrictId];
-  const secondColor = appState.hoveringOnSlot && appState.selectedDistrictId !== appState.hoveredDistrictId ? _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][appState.hoveredDistrictId] : null;
-  $('body').style.cursor = (0,_style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_1__["default"])(mainColor, secondColor);
+  const mainColor = appState.selectedDistrictId === null ? emptyColor : tintOf(appState, appState.selectedDistrictId);
+  const secondColor = appState.hoveringOnSlot && appState.selectedDistrictId !== appState.hoveredDistrictId ? tintOf(appState, appState.hoveredDistrictId) : null;
+  $('body').style.cursor = (0,_style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_2__["default"])(mainColor, secondColor);
 });
 
 /***/ }),
@@ -3396,14 +3676,27 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
-
-/* harmony default export */ __webpack_exports__["default"] = ((districtId, invalidHeadcount) => {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "DISTRICT_TINT": function() { return /* binding */ DISTRICT_TINT; }
+/* harmony export */ });
+/*
+  Each district is filled with a very light version of the color of the party
+  winning it, or white when it's tied. The borders tell districts apart.
+  Districts that are the wrong size get red stripes over that fill.
+*/
+const DISTRICT_TINT = {
+  party0: '#fdebd5',
+  // light orange
+  party1: '#dcf0e0',
+  // light green
+  tie: '#ffffff'
+};
+/* harmony default export */ __webpack_exports__["default"] = ((districtId, invalidHeadcount, result) => {
+  const fill = DISTRICT_TINT[result] || DISTRICT_TINT.tie;
   if (invalidHeadcount) {
-    return "\n      .district-".concat(districtId, " {\n        background-image: repeating-linear-gradient(\n          -45deg,\n          #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][districtId], ",\n          #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][districtId], " 18.675px,\n          #f00 18.675px,\n          #f00 21.25px\n        );\n      }\n    ");
-  } else {
-    return "\n      .district-".concat(districtId, " {\n        background-color: #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][districtId], ";\n      }\n    ");
+    return "\n      .district-".concat(districtId, " {\n        background-image: repeating-linear-gradient(\n          -45deg,\n          ").concat(fill, ",\n          ").concat(fill, " 18.675px,\n          #f00 18.675px,\n          #f00 21.25px\n        );\n      }\n    ");
   }
+  return "\n      .district-".concat(districtId, " {\n        background-color: ").concat(fill, ";\n      }\n    ");
 });
 
 /***/ }),
@@ -3576,6 +3869,57 @@ const tryConvert = (slot, $, appState, mapConfig) => {
   (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
   return 'converted';
 };
+
+/*
+  Taps on touch screens (phones, tablets):
+  - one tap on a voter selects that voter's district (it never moves a voter,
+    so switching to the next district can't accidentally capture a voter);
+  - a double tap on a voter moves it into the district that was selected
+    before the double tap (the "manual capture");
+  - dragging from the selected district across neighbors still takes them.
+*/
+const DOUBLE_TAP_MS = 450;
+let lastTap = {
+  key: null,
+  at: 0
+};
+// the district a double tap captures for: the one selected before the player
+// switched to the tapped voter's district
+let captureFor = null;
+const touchTap = (slot, $, appState, mapConfig) => {
+  const key = slotKey(slot);
+  const now = Date.now();
+  const voterDistrict = slotDistrictId(slot);
+  const isDoubleTap = lastTap.key === key && now - lastTap.at < DOUBLE_TAP_MS;
+  const target = captureFor;
+  if (isDoubleTap && target !== null && target !== voterDistrict) {
+    lastTap = {
+      key: null,
+      at: 0
+    };
+    appState.selectedDistrictId = target;
+    const result = tryConvert(slot, $, appState, mapConfig);
+    if (result === 'no') {
+      (0,_render_show_message__WEBPACK_IMPORTED_MODULE_12__["default"])($, "That voter can't join District ".concat(target + 1, ". It must touch District ").concat(target + 1, ", ") + 'and moving it can\'t split its own district in two.');
+      (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
+    } else if (result === 'blocked') {
+      (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
+    }
+    return;
+  }
+
+  // single tap: select this voter's district, remembering the one selected
+  // before (if we're switching) as the district to capture for
+  lastTap = {
+    key,
+    at: now
+  };
+  if (appState.selectedDistrictId !== null && appState.selectedDistrictId !== voterDistrict) {
+    captureFor = appState.selectedDistrictId;
+  }
+  appState.selectedDistrictId = voterDistrict;
+  (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
+};
 const renderHover = (slot, e, $, appState, mapConfig) => {
   appState.hoveredDistrictId = slot ? slotDistrictId(slot) : null;
   const assignable = Boolean(slot) && canConvert(slot, appState, mapConfig);
@@ -3710,7 +4054,9 @@ const renderHover = (slot, e, $, appState, mapConfig) => {
         const moved = Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY);
         slot = moved < 40 ? document.querySelector("#map .voterSlot[data-voter-id=\"".concat(pointer.downVoterKey, "\"]")) : null;
       }
-      if (slot && slotKey(slot) === pointer.downVoterKey) {
+      if (slot && slotKey(slot) === pointer.downVoterKey && pointer.touch) {
+        touchTap(slot, $, appState, mapConfig);
+      } else if (slot && slotKey(slot) === pointer.downVoterKey) {
         const result = appState.selectedDistrictId === null ? 'no' : tryConvert(slot, $, appState, mapConfig);
         if (result === 'no') {
           // a plain click on a voter that can't join the selected district
@@ -3839,6 +4185,321 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
   return voters;
+});
+
+/***/ }),
+
+/***/ "./src/guide/majority-guide.js":
+/*!*************************************!*\
+  !*** ./src/guide/majority-guide.js ***!
+  \*************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _render_renderers_voter_figure__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../render/renderers/voter-figure */ "./src/render/renderers/voter-figure.js");
+/* harmony import */ var _dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dynamic-styles/style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
+/*
+  "How to get a majority": an animated guide shared by both editions.
+
+  The same 25 voters (15 Orange, 10 Green) are redrawn into 5 districts of 5.
+  Each lesson is a list of maps ("frames"); the guide animates from one map
+  to the next, labels every district with its score, and explains the move.
+  Any element with the class "openGuide" opens it.
+*/
+
+
+const N = 5;
+// Orange on the left three columns, Green on the right two
+const PARTY_AT = (r, c) => c < 3 ? 'party0' : 'party1';
+const MAPS = {
+  columns: [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],
+  rows: [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [2, 2, 2, 2, 2], [3, 3, 3, 3, 3], [4, 4, 4, 4, 4]],
+  // halfway: one Orange district packed, Green spreads out of one landslide
+  halfway: [[2, 0, 0, 0, 4], [2, 2, 2, 0, 4], [2, 3, 3, 0, 4], [1, 1, 3, 3, 4], [1, 1, 1, 3, 4]],
+  // Green (40% of voters) wins 3 of 5
+  greenWins: [[2, 4, 4, 4, 4], [2, 2, 2, 0, 4], [2, 1, 0, 0, 0], [1, 1, 0, 3, 3], [1, 1, 3, 3, 3]]
+};
+const LESSONS = {
+  tour: {
+    label: 'Step by step',
+    frames: [{
+      map: 'columns',
+      title: 'Start',
+      text: '15 Orange and 10 Green voters, split into 5 districts of 5. Orange wins 3 to 2. ' + 'Green wins its two districts 5–0, so it wastes 2 extra votes in each.'
+    }, {
+      map: 'halfway',
+      title: 'Step 1: spread out your voters',
+      text: 'Move Green voters out of a landslide and into a district Green can win 3–2. ' + 'Meanwhile, Orange voters start getting squeezed together in the top left.'
+    }, {
+      map: 'greenWins',
+      title: 'Step 2: pack the other side',
+      text: 'Cram Orange voters into two districts it wins 5–0, then win the other three narrowly. ' + 'Green now wins 3 to 2 with only 40% of the votes.'
+    }]
+  },
+  packing: {
+    label: 'Packing',
+    frames: [{
+      map: 'columns',
+      title: 'Before',
+      text: 'A simple map: Orange wins 3 districts, Green wins 2.'
+    }, {
+      map: 'greenWins',
+      title: 'Packing',
+      text: 'Pack the other party into a few districts it wins by a landslide (here Orange wins two ' + 'districts 5–0). Every vote past the 3 it needed is wasted, and Green takes the other 3.'
+    }]
+  },
+  cracking: {
+    label: 'Cracking',
+    frames: [{
+      map: 'columns',
+      title: 'Before',
+      text: 'Green has 2 districts where its voters are together.'
+    }, {
+      map: 'rows',
+      title: 'Cracking',
+      text: 'Crack the other party: split its voters across every district so it is outnumbered ' + 'everywhere. Green has 2 voters in each district and loses all 5. Orange 5, Green 0.'
+    }]
+  },
+  wasted: {
+    label: 'Wasted votes',
+    frames: [{
+      map: 'columns',
+      title: 'Fair-ish map',
+      wasted: true,
+      text: 'A vote is "wasted" if it went to a loser, or to a winner beyond the 3 votes needed.'
+    }, {
+      map: 'greenWins',
+      title: 'Gerrymandered map',
+      wasted: true,
+      text: 'After packing Orange, Orange wastes far more votes than Green. A big gap in wasted ' + 'votes (the "efficiency gap") is one way courts and experts spot a gerrymander.'
+    }]
+  }
+};
+const districtScores = map => {
+  const scores = {};
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const d = map[r][c];
+      scores[d] = scores[d] || {
+        party0: 0,
+        party1: 0,
+        cells: []
+      };
+      scores[d][PARTY_AT(r, c)]++;
+      scores[d].cells.push([r, c]);
+    }
+  }
+  return scores;
+};
+const winnerOf = s => s.party0 > s.party1 ? 'party0' : s.party1 > s.party0 ? 'party1' : 'tie';
+const totals = map => {
+  const scores = districtScores(map);
+  const seats = {
+    party0: 0,
+    party1: 0
+  };
+  const wasted = {
+    party0: 0,
+    party1: 0
+  };
+  Object.values(scores).forEach(s => {
+    const w = winnerOf(s);
+    if (w === 'tie') {
+      return;
+    }
+    const loser = w === 'party0' ? 'party1' : 'party0';
+    seats[w]++;
+    const needed = Math.floor((s.party0 + s.party1) / 2) + 1;
+    wasted[w] += s[w] - needed;
+    wasted[loser] += s[loser];
+  });
+  return {
+    seats,
+    wasted,
+    scores
+  };
+};
+const MARKUP = "\n  <div class=\"guideCard\" role=\"dialog\" aria-label=\"How to get a majority\">\n    <div class=\"guideHead\">\n      <h2>How to get a majority</h2>\n      <button type=\"button\" class=\"guideClose\" aria-label=\"Close\">&times;</button>\n    </div>\n    <div class=\"guideTabs\">\n      ".concat(Object.entries(LESSONS).map(_ref => {
+  let _ref2 = _slicedToArray(_ref, 2),
+    key = _ref2[0],
+    l = _ref2[1];
+  return "<button type=\"button\" class=\"guideTab\" data-lesson=\"".concat(key, "\">").concat(l.label, "</button>");
+}).join(''), "\n    </div>\n    <div class=\"guideBody\">\n      <div class=\"guideBoard\"></div>\n      <div class=\"guideSide\">\n        <div class=\"guideStepTitle\"></div>\n        <div class=\"guideScore\"></div>\n        <p class=\"guideCaption\"></p>\n        <div class=\"guideControls\">\n          <button type=\"button\" class=\"guideBack\">&larr; Back</button>\n          <button type=\"button\" class=\"guidePlay\">Play</button>\n          <button type=\"button\" class=\"guideNext\">Next &rarr;</button>\n          <span class=\"guideDots\"></span>\n        </div>\n      </div>\n    </div>\n    <p class=\"guideNote\">Same 25 voters in every picture. Only the district lines change.</p>\n  </div>\n");
+/* harmony default export */ __webpack_exports__["default"] = (() => {
+  const overlay = document.createElement('div');
+  overlay.className = 'guideOverlay';
+  overlay.setAttribute('data-ui', '');
+  overlay.innerHTML = MARKUP;
+  document.body.appendChild(overlay);
+  const q = sel => overlay.querySelector(sel);
+  const board = q('.guideBoard');
+
+  // 25 cells that stay put, so color and border changes animate smoothly
+  const cells = [];
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'guideCell';
+      cell.innerHTML = "<div class=\"voterAffiliation ".concat(PARTY_AT(r, c), "\">").concat((0,_render_renderers_voter_figure__WEBPACK_IMPORTED_MODULE_0__["default"])(PARTY_AT(r, c)), "</div>");
+      board.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+  let lesson = 'tour';
+  let step = 0;
+  let playing = false;
+  let timer = null;
+  let shownMap = null;
+  const drawMap = map => {
+    const _totals = totals(map),
+      scores = _totals.scores;
+    board.querySelectorAll('.guideBadge').forEach(b => b.remove());
+    cells.forEach((cell, i) => {
+      const r = Math.floor(i / N);
+      const c = i % N;
+      const d = map[r][c];
+      const edge = (rr, cc) => rr < 0 || cc < 0 || rr >= N || cc >= N || map[rr][cc] !== d;
+      const line = isEdge => isEdge ? '3px solid #222' : '3px solid transparent';
+      cell.style.backgroundColor = _dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__.DISTRICT_TINT[winnerOf(scores[d])];
+      cell.style.borderTop = line(edge(r - 1, c));
+      cell.style.borderBottom = line(edge(r + 1, c));
+      cell.style.borderLeft = line(edge(r, c - 1));
+      cell.style.borderRight = line(edge(r, c + 1));
+    });
+    // a score badge in the middle of each district
+    Object.values(scores).forEach(s => {
+      const cr = s.cells.reduce((a, _ref3) => {
+        let _ref4 = _slicedToArray(_ref3, 1),
+          r = _ref4[0];
+        return a + r;
+      }, 0) / s.cells.length;
+      const cc = s.cells.reduce((a, _ref5) => {
+        let _ref6 = _slicedToArray(_ref5, 2),
+          c = _ref6[1];
+        return a + c;
+      }, 0) / s.cells.length;
+      const _s$cells$reduce = s.cells.reduce((best, cell) => Math.hypot(cell[0] - cr, cell[1] - cc) < Math.hypot(best[0] - cr, best[1] - cc) ? cell : best),
+        _s$cells$reduce2 = _slicedToArray(_s$cells$reduce, 2),
+        br = _s$cells$reduce2[0],
+        bc = _s$cells$reduce2[1];
+      const w = winnerOf(s);
+      const badge = document.createElement('span');
+      badge.className = "guideBadge ".concat(w, "Badge");
+      badge.textContent = w === 'party1' ? "".concat(s.party1, "\u2013").concat(s.party0) : "".concat(s.party0, "\u2013").concat(s.party1);
+      cells[br * N + bc].appendChild(badge);
+    });
+    shownMap = map;
+  };
+  const render = () => {
+    const frames = LESSONS[lesson].frames;
+    const frame = frames[step];
+    const map = MAPS[frame.map];
+    const _totals2 = totals(map),
+      seats = _totals2.seats,
+      wasted = _totals2.wasted;
+    drawMap(map);
+    q('.guideStepTitle').textContent = frame.title;
+    q('.guideScore').innerHTML = "\n      <span class=\"guideSeat party0Seat\">Orange <b>".concat(seats.party0, "</b></span>\n      <span class=\"guideSeat party1Seat\">Green <b>").concat(seats.party1, "</b></span>\n      ").concat(frame.wasted ? "<div class=\"guideWasted\">Wasted votes: Orange <b>".concat(wasted.party0, "</b>, Green <b>").concat(wasted.party1, "</b></div>") : '', "\n    ");
+    q('.guideCaption').textContent = frame.text;
+    q('.guideDots').innerHTML = frames.map((f, i) => "<span class=\"guideDot ".concat(i === step ? 'on' : '', "\"></span>")).join('');
+    q('.guideBack').disabled = step === 0;
+    q('.guideNext').disabled = step === frames.length - 1;
+    overlay.querySelectorAll('.guideTab').forEach(t => t.classList.toggle('on', t.dataset.lesson === lesson));
+    q('.guidePlay').textContent = playing ? 'Pause' : 'Play';
+  };
+  const stop = () => {
+    playing = false;
+    clearInterval(timer);
+    render();
+  };
+  const play = () => {
+    playing = true;
+    clearInterval(timer);
+    if (step === LESSONS[lesson].frames.length - 1) {
+      step = 0;
+      shownMap = null;
+    }
+    render();
+    timer = setInterval(() => {
+      const last = LESSONS[lesson].frames.length - 1;
+      step = step >= last ? 0 : step + 1;
+      render();
+    }, 3600);
+  };
+  const open = function () {
+    let which = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'tour';
+    lesson = which;
+    step = 0;
+    shownMap = null;
+    overlay.classList.add('open');
+    play();
+  };
+  const close = () => {
+    stop();
+    overlay.classList.remove('open');
+  };
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('.openGuide');
+    if (opener) {
+      e.preventDefault();
+      open(opener.dataset.lesson || 'tour');
+      return;
+    }
+    if (!overlay.classList.contains('open')) {
+      return;
+    }
+    if (e.target === overlay || e.target.closest('.guideClose')) {
+      close();
+      return;
+    }
+    const tab = e.target.closest('.guideTab');
+    if (tab) {
+      lesson = tab.dataset.lesson;
+      step = 0;
+      shownMap = null;
+      play();
+      return;
+    }
+    if (e.target.closest('.guidePlay')) {
+      if (playing) {
+        stop();
+      } else {
+        play();
+      }
+      return;
+    }
+    if (e.target.closest('.guideBack')) {
+      stop();
+      step = Math.max(0, step - 1);
+      render();
+      return;
+    }
+    if (e.target.closest('.guideNext')) {
+      stop();
+      step = Math.min(LESSONS[lesson].frames.length - 1, step + 1);
+      render();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (!overlay.classList.contains('open')) {
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      close();
+    }
+    if (e.key === 'ArrowRight') {
+      q('.guideNext').click();
+    }
+    if (e.key === 'ArrowLeft') {
+      q('.guideBack').click();
+    }
+  }, true);
 });
 
 /***/ }),
@@ -4210,8 +4871,9 @@ const PARTY_NAMES = {
   const full = !invalid && total >= max;
   const status = invalid ? "<span class=\"lineBad\">".concat(total > max ? 'too big' : 'too small', ", not counted</span>") : result === 'tie' ? 'tied' : "".concat(PARTY_NAMES[result], " majority");
   const isSelected = distId === appState.selectedDistrictId;
+  const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   el.classList.toggle('selectedLine', isSelected);
-  el.innerHTML = "\n    <span class=\"lineSwatch district-".concat(distId, "\"></span>\n    <b>").concat(isSelected ? 'Adding voters to ' : '', "District ").concat(distId + 1, "</b>\n    <span class=\"lineItem\"><span class=\"legendDot party0\"></span>").concat(count.party0, "</span>\n    <span class=\"lineItem\"><span class=\"legendSquare party1\"></span>").concat(count.party1, "</span>\n    <span class=\"lineItem\">").concat(total, " voters <span class=\"lineRange\">(allowed ").concat(min, "\u2013").concat(max, ")</span>").concat(full ? ' <span class="lineBad">full</span>' : '', "</span>\n    <span class=\"lineItem\">").concat(status, "</span>\n  ");
+  el.innerHTML = "\n    <span class=\"lineSwatch district-".concat(distId, "\"></span>\n    <b>").concat(isSelected ? 'Adding voters to ' : '', "District ").concat(distId + 1, "</b>\n    <span class=\"lineItem\"><span class=\"legendDot party0\"></span>").concat(count.party0, "</span>\n    <span class=\"lineItem\"><span class=\"legendSquare party1\"></span>").concat(count.party1, "</span>\n    <span class=\"lineItem\">").concat(total, " voters <span class=\"lineRange\">(allowed ").concat(min, "\u2013").concat(max, ")</span>").concat(full ? ' <span class="lineBad">full</span>' : '', "</span>\n    <span class=\"lineItem\">").concat(status, "</span>\n    ").concat(isSelected && touch ? '<span class="lineItem lineTip">Double-tap an outlined voter to add it</span>' : '', "\n  ");
 });
 
 /***/ }),
@@ -4247,7 +4909,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "EXAMPLES": function() { return /* binding */ EXAMPLES; },
 /* harmony export */   "exampleHtml": function() { return /* binding */ exampleHtml; }
 /* harmony export */ });
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
+/* harmony import */ var _dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dynamic-styles/style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
 /* harmony import */ var _data_state_house_seats__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../data/state-house-seats */ "./src/data/state-house-seats.js");
 /* harmony import */ var _count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../count-logic/result-from-district-count */ "./src/count-logic/result-from-district-count.js");
 /* harmony import */ var _renderers_voter_figure__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./renderers/voter-figure */ "./src/render/renderers/voter-figure.js");
@@ -4295,7 +4957,7 @@ const exampleHtml = example => {
   d.forEach((row, r) => row.forEach((distId, c) => {
     const edge = (rr, cc) => rr < 0 || cc < 0 || rr > 4 || cc > 4 || d[rr][cc] !== distId;
     const border = isEdge => isEdge ? '3px solid #333' : '3px solid transparent';
-    const style = ["background-color: #".concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][distId]), "border-top: ".concat(border(edge(r - 1, c))), "border-bottom: ".concat(border(edge(r + 1, c))), "border-left: ".concat(border(edge(r, c - 1))), "border-right: ".concat(border(edge(r, c + 1)))].join(';');
+    const style = ["background-color: ".concat(_dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_0__.DISTRICT_TINT[winners[distId]]), "border-top: ".concat(border(edge(r - 1, c))), "border-bottom: ".concat(border(edge(r + 1, c))), "border-left: ".concat(border(edge(r, c - 1))), "border-right: ".concat(border(edge(r, c + 1)))].join(';');
     const party = EXAMPLE_PARTIES[r][c];
     const mark = winners[distId] === party ? ' majorityMark' : '';
     cells += "<div class=\"exampleCell\" style=\"".concat(style, "\"><div class=\"voterAffiliation ").concat(party).concat(mark, "\">").concat((0,_renderers_voter_figure__WEBPACK_IMPORTED_MODULE_3__["default"])(party), "</div></div>");
@@ -5144,19 +5806,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _events_pointer_events__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./events/pointer-events */ "./src/events/pointer-events.js");
 /* harmony import */ var _update_state_undo__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./update-state/undo */ "./src/update-state/undo.js");
 /* harmony import */ var _render_render_all__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./render/render-all */ "./src/render/render-all.js");
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
-/* harmony import */ var _render_fit_map_to_screen__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./render/fit-map-to-screen */ "./src/render/fit-map-to-screen.js");
-/* harmony import */ var _render_render_help_content__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./render/render-help-content */ "./src/render/render-help-content.js");
-/* harmony import */ var _count_logic_overall_count__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./count-logic/overall-count */ "./src/count-logic/overall-count.js");
-/* harmony import */ var _count_logic_house_majority__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./count-logic/house-majority */ "./src/count-logic/house-majority.js");
-/* harmony import */ var _sound_sounds__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./sound/sounds */ "./src/sound/sounds.js");
-/* harmony import */ var _arcade_missions__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./arcade/missions */ "./src/arcade/missions.js");
-/* harmony import */ var _arcade_badges__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./arcade/badges */ "./src/arcade/badges.js");
-/* harmony import */ var _arcade_progress__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./arcade/progress */ "./src/arcade/progress.js");
-/* harmony import */ var _arcade_random__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./arcade/random */ "./src/arcade/random.js");
-/* harmony import */ var _arcade_confetti__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./arcade/confetti */ "./src/arcade/confetti.js");
-/* harmony import */ var _util_start__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./util/start */ "./src/util/start.js");
-/* harmony import */ var _util_error_banner__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./util/error-banner */ "./src/util/error-banner.js");
+/* harmony import */ var _render_fit_map_to_screen__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./render/fit-map-to-screen */ "./src/render/fit-map-to-screen.js");
+/* harmony import */ var _render_render_help_content__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./render/render-help-content */ "./src/render/render-help-content.js");
+/* harmony import */ var _count_logic_overall_count__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./count-logic/overall-count */ "./src/count-logic/overall-count.js");
+/* harmony import */ var _count_logic_house_majority__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./count-logic/house-majority */ "./src/count-logic/house-majority.js");
+/* harmony import */ var _sound_sounds__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./sound/sounds */ "./src/sound/sounds.js");
+/* harmony import */ var _arcade_missions__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./arcade/missions */ "./src/arcade/missions.js");
+/* harmony import */ var _arcade_badges__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./arcade/badges */ "./src/arcade/badges.js");
+/* harmony import */ var _arcade_progress__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./arcade/progress */ "./src/arcade/progress.js");
+/* harmony import */ var _arcade_random__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./arcade/random */ "./src/arcade/random.js");
+/* harmony import */ var _arcade_confetti__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./arcade/confetti */ "./src/arcade/confetti.js");
+/* harmony import */ var _util_start__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./util/start */ "./src/util/start.js");
+/* harmony import */ var _util_error_banner__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./util/error-banner */ "./src/util/error-banner.js");
+/* harmony import */ var _guide_majority_guide__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./guide/majority-guide */ "./src/guide/majority-guide.js");
 function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -5187,7 +5849,8 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
 
 
 
-(0,_util_error_banner__WEBPACK_IMPORTED_MODULE_19__["default"])();
+(0,_util_error_banner__WEBPACK_IMPORTED_MODULE_18__["default"])();
+(0,_guide_majority_guide__WEBPACK_IMPORTED_MODULE_19__["default"])();
 const $ = document.querySelector.bind(document);
 const $$ = sel => [...document.querySelectorAll(sel)];
 const PARTY = {
@@ -5216,25 +5879,7 @@ const SIZES = {
 };
 _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].quietMilestones = true; // this edition shows its own pop-ups
 
-// Light district colors so the orange and green voters pop.
-Object.assign(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_7__["default"], {
-  0: 'ffc2d9',
-  1: 'b9dcff',
-  2: 'fff0a6',
-  3: 'dcc8ff',
-  4: 'aee9e2',
-  5: 'ffd9bf',
-  6: 'c8d1ff',
-  7: 'f3c4f5',
-  8: 'd2ecb8',
-  9: 'ffcccc',
-  10: 'bfe6ff',
-  11: 'e9dcc6',
-  12: 'd9d9e3',
-  13: 'fbd2a6',
-  14: 'c9f0ff',
-  15: 'e6c9da'
-});
+// (Districts are filled with a light version of their majority's color.)
 
 // ---------- the game in progress ----------
 let game = null; // { kind, mission, goal, par, parTime, title, done, undoUsed, startedAt }
@@ -5275,7 +5920,7 @@ const goalText = goal => {
   return "".concat(who, " wins <b>").concat(n, " of ").concat(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].numDistricts, "</b> districts");
 };
 const goalStatus = () => {
-  const results = (0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_10__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].districtCounts, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].invalidHeadcountDistrictIds);
+  const results = (0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_9__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].districtCounts, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].invalidHeadcountDistrictIds);
   const have = results[game.goal.party];
   const need = needed(game.goal);
   return {
@@ -5314,8 +5959,8 @@ let titleTimer = null;
 const renderTitleMap = () => {
   let i = 0;
   const show = () => {
-    const ex = _render_render_help_content__WEBPACK_IMPORTED_MODULE_9__.EXAMPLES[i % _render_render_help_content__WEBPACK_IMPORTED_MODULE_9__.EXAMPLES.length];
-    $('.titleMapGrid').innerHTML = (0,_render_render_help_content__WEBPACK_IMPORTED_MODULE_9__.exampleHtml)({
+    const ex = _render_render_help_content__WEBPACK_IMPORTED_MODULE_8__.EXAMPLES[i % _render_render_help_content__WEBPACK_IMPORTED_MODULE_8__.EXAMPLES.length];
+    $('.titleMapGrid').innerHTML = (0,_render_render_help_content__WEBPACK_IMPORTED_MODULE_8__.exampleHtml)({
       ...ex,
       caption: ''
     });
@@ -5327,25 +5972,25 @@ const renderTitleMap = () => {
   titleTimer = setInterval(show, 2600);
 };
 const rankHtml = () => {
-  const xp = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)().xp;
-  const rank = (0,_arcade_badges__WEBPACK_IMPORTED_MODULE_14__.rankFor)(xp);
+  const xp = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)().xp;
+  const rank = (0,_arcade_badges__WEBPACK_IMPORTED_MODULE_13__.rankFor)(xp);
   const pctToNext = rank.next ? Math.round((xp - rank.xp) / (rank.next.xp - rank.xp) * 100) : 100;
   return "\n    <div class=\"rankName\">".concat(esc(rank.name), "</div>\n    <div class=\"xpBar\"><div class=\"xpFill\" style=\"width:").concat(pctToNext, "%\"></div></div>\n    <div class=\"xpText\">").concat(xp, " XP").concat(rank.next ? " \xB7 ".concat(rank.next.xp - xp, " to ").concat(esc(rank.next.name)) : ' · max rank', "</div>\n  ");
 };
 const renderTitle = () => {
-  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)();
+  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)();
   $('.rankCard').innerHTML = rankHtml();
   $$('.badgeCount').forEach(el => {
-    el.textContent = "".concat(p.badges.length, "/").concat(_arcade_badges__WEBPACK_IMPORTED_MODULE_14__["default"].length);
+    el.textContent = "".concat(p.badges.length, "/").concat(_arcade_badges__WEBPACK_IMPORTED_MODULE_13__["default"].length);
   });
   const streak = p.daily.streak || 0;
-  const doneToday = p.daily.last === (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.todayKey)();
+  const doneToday = p.daily.last === (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.todayKey)();
   $('.streakBadge').textContent = doneToday ? "done \xB7 ".concat(streak, " day streak") : streak ? "".concat(streak, " day streak") : 'new';
   renderTitleMap();
 };
 
 // ---------- missions list ----------
-const missionUnlocked = index => index === 0 || ((0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)().stars[_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"][index - 1].id] || 0) > 0;
+const missionUnlocked = index => index === 0 || ((0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)().stars[_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"][index - 1].id] || 0) > 0;
 const starIcons = function (n) {
   let total = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 3;
   return Array.from({
@@ -5353,10 +5998,10 @@ const starIcons = function (n) {
   }, (_, i) => "<span class=\"star ".concat(i < n ? 'on' : '', "\">\u2605</span>")).join('');
 };
 const renderMissions = () => {
-  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)();
-  const totalStars = _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].reduce((s, m) => s + (p.stars[m.id] || 0), 0);
-  $('.starTotal').innerHTML = "<span class=\"star on\">\u2605</span> ".concat(totalStars, "/").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length * 3);
-  $('.missionGrid').innerHTML = _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].map((m, i) => {
+  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)();
+  const totalStars = _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].reduce((s, m) => s + (p.stars[m.id] || 0), 0);
+  $('.starTotal').innerHTML = "<span class=\"star on\">\u2605</span> ".concat(totalStars, "/").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].length * 3);
+  $('.missionGrid').innerHTML = _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].map((m, i) => {
     const unlocked = missionUnlocked(i);
     const stars = p.stars[m.id] || 0;
     const share = Math.round((m.goal.party === 'party0' ? m.p0 : 1 - m.p0) * 100);
@@ -5366,23 +6011,23 @@ const renderMissions = () => {
 
 // ---------- badges ----------
 const renderBadges = () => {
-  const have = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)().badges;
-  $('.badgeGrid').innerHTML = _arcade_badges__WEBPACK_IMPORTED_MODULE_14__["default"].map(b => "\n    <div class=\"badge ".concat(have.includes(b.id) ? 'earned' : '', "\">\n      <div class=\"badgeMedal\">").concat(have.includes(b.id) ? '★' : '?', "</div>\n      <div class=\"badgeName\">").concat(esc(b.name), "</div>\n      <div class=\"badgeDesc\">").concat(esc(b.desc), "</div>\n    </div>\n  ")).join('');
+  const have = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)().badges;
+  $('.badgeGrid').innerHTML = _arcade_badges__WEBPACK_IMPORTED_MODULE_13__["default"].map(b => "\n    <div class=\"badge ".concat(have.includes(b.id) ? 'earned' : '', "\">\n      <div class=\"badgeMedal\">").concat(have.includes(b.id) ? '★' : '?', "</div>\n      <div class=\"badgeName\">").concat(esc(b.name), "</div>\n      <div class=\"badgeDesc\">").concat(esc(b.desc), "</div>\n    </div>\n  ")).join('');
   $$('.badgeCount').forEach(el => {
-    el.textContent = "".concat(have.length, "/").concat(_arcade_badges__WEBPACK_IMPORTED_MODULE_14__["default"].length);
+    el.textContent = "".concat(have.length, "/").concat(_arcade_badges__WEBPACK_IMPORTED_MODULE_13__["default"].length);
   });
 };
 const newlyEarned = [];
 const award = id => {
-  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)();
+  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)();
   if (p.badges.includes(id)) {
     return;
   }
   p.badges.push(id);
   p.xp += 100;
-  (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.saveProgress)();
+  (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.saveProgress)();
   newlyEarned.push(id);
-  const badge = _arcade_badges__WEBPACK_IMPORTED_MODULE_14__["default"].find(b => b.id === id);
+  const badge = _arcade_badges__WEBPACK_IMPORTED_MODULE_13__["default"].find(b => b.id === id);
   toast("Badge unlocked: <b>".concat(esc(badge.name), "</b> +100 XP"), 'badgeToast');
 };
 
@@ -5436,7 +6081,7 @@ const renderHud = () => {
   $('.hudCombo').textContent = combo.count > 1 ? "x".concat(combo.count) : '–';
   $('.hudNow0').textContent = status.results.party0;
   $('.hudNow1').textContent = status.results.party1;
-  const start = (0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_10__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].origDistrictCounts);
+  const start = (0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_9__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].origDistrictCounts);
   $('.hudStart0').textContent = start.party0;
   $('.hudStart1').textContent = start.party1;
   $('.hudPct0').textContent = pct('party0');
@@ -5451,7 +6096,7 @@ setInterval(() => {
 
 // ---------- starting games ----------
 const goalMetNow = goal => {
-  const results = (0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_10__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].districtCounts, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].invalidHeadcountDistrictIds);
+  const results = (0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_9__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].districtCounts, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].invalidHeadcountDistrictIds);
   return results[goal.party] >= needed(goal);
 };
 const startGame = cfg => {
@@ -5461,13 +6106,13 @@ const startGame = cfg => {
   _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].levelName = cfg.title;
   hideScreens();
   showOverlay(null);
-  const rng = cfg.seed !== undefined ? (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.seededRandom)(cfg.seed) : Math.random;
+  const rng = cfg.seed !== undefined ? (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.seededRandom)(cfg.seed) : Math.random;
   let goal = cfg.goal;
   // draw maps until the goal isn't already reached at the start
   for (let tries = 0; tries < 40; tries++) {
-    (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.withRandom)(rng, () => (0,_events_generate__WEBPACK_IMPORTED_MODULE_2__["default"])($, _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"], _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"]));
+    (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.withRandom)(rng, () => (0,_events_generate__WEBPACK_IMPORTED_MODULE_2__["default"])($, _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"], _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"]));
     if (cfg.flipOriginal) {
-      const orig = (0,_count_logic_house_majority__WEBPACK_IMPORTED_MODULE_11__["default"])((0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_10__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].origDistrictCounts));
+      const orig = (0,_count_logic_house_majority__WEBPACK_IMPORTED_MODULE_10__["default"])((0,_count_logic_overall_count__WEBPACK_IMPORTED_MODULE_9__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"].origDistrictCounts));
       if (orig === 'tie') {
         continue;
       }
@@ -5500,12 +6145,12 @@ const startGame = cfg => {
   renderHud();
 };
 const startMission = index => {
-  const m = _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"][index];
+  const m = _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"][index];
   startGame({
     kind: 'mission',
     index,
     title: m.title,
-    kicker: "Mission ".concat(index + 1, " of ").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length),
+    kicker: "Mission ".concat(index + 1, " of ").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].length),
     districts: m.districts,
     voters: m.voters,
     p0: m.p0,
@@ -5517,9 +6162,9 @@ const startMission = index => {
   });
 };
 const dailyConfig = () => {
-  const key = (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.todayKey)();
-  const seed = (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.seedFromKey)(key);
-  const rng = (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.seededRandom)(seed);
+  const key = (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.todayKey)();
+  const seed = (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.seedFromKey)(key);
+  const rng = (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.seededRandom)(seed);
   // The map is a square grid of square districts, so the district counts
   // between 4 and 9 that it can draw are 4 (2x2) and 9 (3x3). Each day
   // picks one at random (the same pick for everyone that day).
@@ -5576,7 +6221,7 @@ const finish = () => {
   clearInterval(_data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].timerInterval);
   const moves = movesMade();
   const seconds = secondsElapsed();
-  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)();
+  const p = (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)();
   let xp = 0;
   let stars = 0;
   if (game.kind === 'mission' || game.kind === 'daily') {
@@ -5588,7 +6233,7 @@ const finish = () => {
   xp += combo.best >= 2 ? Math.min(combo.best, 5) * 10 : 0; // combo bonus, capped
 
   if (game.kind === 'mission') {
-    const m = _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"][game.index];
+    const m = _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"][game.index];
     const prevStars = p.stars[m.id] || 0;
     if (prevStars > 0) {
       xp = Math.round(xp / 2);
@@ -5605,7 +6250,7 @@ const finish = () => {
   if (game.kind === 'daily') {
     const d = p.daily;
     if (d.last !== game.key) {
-      d.streak = d.last && (0,_arcade_random__WEBPACK_IMPORTED_MODULE_16__.daysBetween)(d.last, game.key) === 1 ? d.streak + 1 : 1;
+      d.streak = d.last && (0,_arcade_random__WEBPACK_IMPORTED_MODULE_15__.daysBetween)(d.last, game.key) === 1 ? d.streak + 1 : 1;
       d.last = game.key;
       xp += 100;
     } else {
@@ -5620,7 +6265,7 @@ const finish = () => {
     }
   }
   p.xp += xp;
-  (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.saveProgress)();
+  (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.saveProgress)();
 
   // badges
   award('first');
@@ -5642,10 +6287,10 @@ const finish = () => {
       award('streak3');
     }
   }
-  if (_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].every(m => (p.stars[m.id] || 0) > 0)) {
+  if (_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].every(m => (p.stars[m.id] || 0) > 0)) {
     award('campaign');
   }
-  if (_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].every(m => (p.stars[m.id] || 0) === 3)) {
+  if (_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].every(m => (p.stars[m.id] || 0) === 3)) {
     award('perfect');
   }
   setTimeout(() => showWin({
@@ -5665,18 +6310,18 @@ const showWin = _ref => {
   $('.winTitle').textContent = game.title;
   $('.winStars').innerHTML = game.kind === 'free' ? '' : starIcons(stars);
   $('.winStats').innerHTML = "\n    <span><b>".concat(moves, "</b> moves</span>\n    <span><b>").concat(fmtTime(seconds), "</b> time</span>\n    <span><b>").concat(game.finalSeats, "</b> ").concat(PARTY[game.goal.party].name, " seats with ").concat(pct(game.goal.party), " of the vote</span>\n  ");
-  const rank = (0,_arcade_badges__WEBPACK_IMPORTED_MODULE_14__.rankFor)((0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)().xp);
-  $('.winXp').innerHTML = "+".concat(xp, " XP \xB7 <b>").concat(esc(rank.name), "</b>").concat(game.kind === 'daily' ? " \xB7 ".concat((0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.progress)().daily.streak, " day streak") : '');
+  const rank = (0,_arcade_badges__WEBPACK_IMPORTED_MODULE_13__.rankFor)((0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)().xp);
+  $('.winXp').innerHTML = "+".concat(xp, " XP \xB7 <b>").concat(esc(rank.name), "</b>").concat(game.kind === 'daily' ? " \xB7 ".concat((0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.progress)().daily.streak, " day streak") : '');
   $('.winBadges').innerHTML = newlyEarned.map(id => {
-    const b = _arcade_badges__WEBPACK_IMPORTED_MODULE_14__["default"].find(x => x.id === id);
+    const b = _arcade_badges__WEBPACK_IMPORTED_MODULE_13__["default"].find(x => x.id === id);
     return "<span class=\"winBadge\">\u2605 ".concat(esc(b.name), "</span>");
   }).join('');
   $('.factText').textContent = game.fact || '';
-  const hasNext = isMission && game.index < _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length - 1;
+  const hasNext = isMission && game.index < _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].length - 1;
   $('.winNext').textContent = hasNext ? 'Next mission' : isMission ? 'All missions' : 'Play again';
   $('.shareMenu').classList.add('hidden');
   showOverlay('winOverlay');
-  (0,_arcade_confetti__WEBPACK_IMPORTED_MODULE_17__["default"])();
+  (0,_arcade_confetti__WEBPACK_IMPORTED_MODULE_16__["default"])();
   $$('.winStars .star').forEach((s, i) => {
     s.style.animationDelay = "".concat(0.2 + i * 0.25, "s");
   });
@@ -5818,10 +6463,10 @@ document.body.addEventListener('click', e => {
     showScreen("".concat(go, "Screen"));
   } else if (t.dataset.mission !== undefined) {
     const i = Number(t.dataset.mission);
-    const m = _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"][i];
+    const m = _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"][i];
     brief({
       ...m,
-      kicker: "Mission ".concat(i + 1, " of ").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length)
+      kicker: "Mission ".concat(i + 1, " of ").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].length)
     }, () => startMission(i), 'missionsScreen');
   } else if (t.matches('.briefStart')) {
     showOverlay(null);
@@ -5867,11 +6512,11 @@ document.body.addEventListener('click', e => {
   } else if (t.matches('.hudMenu, .winMenu')) {
     showScreen('titleScreen');
   } else if (t.matches('.winNext')) {
-    if (game.kind === 'mission' && game.index < _arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length - 1) {
+    if (game.kind === 'mission' && game.index < _arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].length - 1) {
       const i = game.index + 1;
       brief({
-        ..._arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"][i],
-        kicker: "Mission ".concat(i + 1, " of ").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_13__["default"].length)
+        ..._arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"][i],
+        kicker: "Mission ".concat(i + 1, " of ").concat(_arcade_missions__WEBPACK_IMPORTED_MODULE_12__["default"].length)
       }, () => startMission(i), 'missionsScreen');
     } else if (game.kind === 'mission') {
       showScreen('missionsScreen');
@@ -5894,7 +6539,7 @@ document.body.addEventListener('click', e => {
     $('.shareMenu').classList.add('hidden');
   } else if (t.matches('.resetProgress')) {
     if (t.dataset.confirm) {
-      (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.resetProgress)();
+      (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.resetProgress)();
       renderBadges();
       t.textContent = 'Progress reset';
       delete t.dataset.confirm;
@@ -5919,13 +6564,13 @@ document.addEventListener('keydown', e => {
   }
 });
 window.addEventListener('resize', () => {
-  (0,_render_fit_map_to_screen__WEBPACK_IMPORTED_MODULE_8__["default"])($, _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
+  (0,_render_fit_map_to_screen__WEBPACK_IMPORTED_MODULE_7__["default"])($, _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
   (0,_render_render_all__WEBPACK_IMPORTED_MODULE_6__["default"])($, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
 });
 (0,_events_pointer_events__WEBPACK_IMPORTED_MODULE_4__["default"])($, _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"]);
-(0,_util_start__WEBPACK_IMPORTED_MODULE_18__["default"])(() => {
-  (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_15__.loadProgress)();
-  (0,_render_render_help_content__WEBPACK_IMPORTED_MODULE_9__["default"])($);
+(0,_util_start__WEBPACK_IMPORTED_MODULE_17__["default"])(() => {
+  (0,_arcade_progress__WEBPACK_IMPORTED_MODULE_14__.loadProgress)();
+  (0,_render_render_help_content__WEBPACK_IMPORTED_MODULE_8__["default"])($);
   // a map behind the title screen, so the page never looks empty
   _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"].levelName = 'Free play';
   (0,_events_generate__WEBPACK_IMPORTED_MODULE_2__["default"])($, _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"], _data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], 'medium');

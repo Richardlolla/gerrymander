@@ -493,7 +493,9 @@ h2 {
 
 .districtTitle {
   height: 22px;
-  color: var(--bg-color);
+  color: #000;
+  font-weight: bold;
+  outline: 1px solid rgba(0, 0, 0, 0.35);
   margin: 0 auto 10px auto;
   padding: 6px 4px 6px 4px;
   line-height: 10px;
@@ -962,9 +964,263 @@ h2 {
   right: 2px;
   bottom: 2px;
   left: 2px;
-  border: 2px dashed rgba(255, 255, 255, 0.9);
+  border: 2px dashed rgba(0, 0, 0, 0.55);
   border-radius: 4px;
   pointer-events: none;
+}
+
+.lineTip {
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+}
+
+/* ---------- "How to get a majority" guide ---------- */
+.guideButton {
+  grid-column: 1 / -1;
+}
+
+.guideInline {
+  font: inherit;
+  font-size: 15px;
+  margin: 2px 4px 2px 0;
+  padding: 4px 10px;
+  border: 2px solid #445;
+  border-radius: 99px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.guideOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(20, 18, 30, 0.6);
+}
+
+.guideOverlay.open {
+  display: flex;
+}
+
+.guideCard {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  background: #fff;
+  color: #111;
+  border: 3px solid #222;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #222;
+  padding: 16px 20px;
+  font-size: 16px;
+}
+
+.guideHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guideHead h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.guideClose {
+  font-size: 30px;
+  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.guideTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.guideTab {
+  font: inherit;
+  font-weight: bold;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 2px solid #222;
+  border-radius: 99px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.guideTab.on {
+  background: #222;
+  color: #fff;
+}
+
+.guideBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.guideBoard {
+  display: grid;
+  grid-template-columns: repeat(5, 52px);
+  grid-template-rows: repeat(5, 52px);
+  border-radius: 6px;
+}
+
+.guideCell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.8s ease, border-color 0.8s ease;
+}
+
+.guideCell .voterAffiliation {
+  width: 34px;
+  height: 34px;
+}
+
+.guideBadge {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 2px solid #222;
+  font-weight: bold;
+  font-size: 14px;
+  background: #fff;
+  white-space: nowrap;
+  animation: guideBadgeIn 0.6s ease 0.4s backwards;
+}
+
+.party0Badge { background: #ffd9ad; }
+.party1Badge { background: #bfe5c7; }
+
+@keyframes guideBadgeIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+}
+
+.guideStepTitle {
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.guideScore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 18px;
+}
+
+.guideSeat {
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+
+.guideSeat b {
+  font-size: 22px;
+}
+
+.party0Seat { background: #fdebd5; }
+.party1Seat { background: #dcf0e0; }
+
+.guideWasted {
+  width: 100%;
+  font-size: 15px;
+}
+
+.guideCaption {
+  line-height: 1.45;
+  min-height: 5.5em;
+}
+
+.guideControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.guideControls button {
+  font: inherit;
+  font-weight: bold;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 2px solid #222;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.guideControls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.guidePlay {
+  background: #ffe07a !important;
+}
+
+.guideDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 3px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.guideDot.on {
+  background: #222;
+}
+
+.guideNote {
+  font-size: 14px;
+  color: #555;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 640px) {
+  .guideBody {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .guideBoard {
+    grid-template-columns: repeat(5, 46px);
+    grid-template-rows: repeat(5, 46px);
+  }
+
+  .guideCell .voterAffiliation {
+    width: 30px;
+    height: 30px;
+  }
+
+  .guideHead h2 {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideCell { transition: none; }
+  .guideBadge { animation: none; }
 }
 
 </style>
@@ -996,6 +1252,11 @@ h2 {
         </p>
         <div id="exampleMaps"></div>
 
+        <p class="helpNote"><button type="button" class="openGuide guideInline">&#9654; How to get a majority: animated examples</button>
+          <button type="button" class="openGuide guideInline" data-lesson="packing">Packing</button>
+          <button type="button" class="openGuide guideInline" data-lesson="cracking">Cracking</button>
+          <button type="button" class="openGuide guideInline" data-lesson="wasted">Wasted votes</button></p>
+
         <h2>How to play</h2>
         <ol class="trainingSteps">
           <li><b>Pick a district.</b> Click or tap any voter. The bar under the map shows which district you are adding voters to.</li>
@@ -1005,7 +1266,7 @@ h2 {
           <li><b>Flip the result.</b> Try to make the party that won the original districts lose, using the same voters. Watch the timer!</li>
         </ol>
         <p class="helpNote">Made a mistake? Use <b>Undo</b> (or Ctrl+Z).</p>
-        <p class="helpNote"><b>On a phone or tablet:</b> tap a voter to choose a district, then tap or drag across the outlined voters to take them. Swipe anywhere else to scroll, and pinch to zoom in if the voters are small.</p>
+        <p class="helpNote"><b>On a phone or tablet:</b> tap a voter to choose its district. To move a voter into that district, <b>double-tap</b> it (voters you can move have a dashed outline), or drag from the district across them. Swipe anywhere else to scroll, and pinch to zoom in if the voters are small.</p>
 
         <details class="stateSeats">
           <summary>How many districts does each state have?</summary>
@@ -1061,6 +1322,7 @@ h2 {
           <a href="#" class="gameButton regenerateButton">Redistribute Voters</a>
           <a href="#" class="gameButton undoButton">Undo</a>
           <a href="#" class="gameButton shareButton">Share</a>
+          <a href="#" class="gameButton openGuide guideButton">How to get a majority</a>
         </div>
         <div class="report houseReport origHouseReport"></div>
         <div class="report houseReport currentHouseReport"></div>
@@ -1070,7 +1332,7 @@ h2 {
           href="http://www.stopgerrymandering.co/"
           >&larr; Back to Stop Gerrymandering</a
         >
-        <div class="versionLabel">Version 11 · Dec 3, 2026 · by Richard Lolla</div>
+        <div class="versionLabel">Version 12 · Dec 3, 2026 · by Richard Lolla</div>
         <div class="spacer"></div>
       </div>
       <div id="mapWrapper">
@@ -1389,7 +1651,7 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
+/* harmony import */ var _count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../count-logic/result-from-district-count */ "./src/count-logic/result-from-district-count.js");
 /* harmony import */ var _data_assignable_class__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../data/assignable-class */ "./src/data/assignable-class.js");
 /* harmony import */ var _style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
 
@@ -1398,13 +1660,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = (($, appState, mapConfig) => {
   let styleText = ":root { --party0: ".concat(appState.partyColors[0], "; --party1: ").concat(appState.partyColors[1], "; }\n");
   for (let distId = 0; distId < mapConfig.numDistricts; distId++) {
-    styleText += (0,_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_2__["default"])(distId, appState.invalidHeadcountDistrictIds.includes(distId));
+    const count = appState.districtCounts[distId];
+    styleText += (0,_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_2__["default"])(distId, appState.invalidHeadcountDistrictIds.includes(distId), count ? (0,_count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__["default"])(count) : 'tie');
   }
   styleText += "\n.party0 { background-color: ".concat(appState.partyColors[0], "; }");
   styleText += "\n.party1 { background-color: ".concat(appState.partyColors[1], "; }");
   if (appState.selectedDistrictId !== null) {
-    styleText += "\n      #map .voterSlot.district-".concat(appState.selectedDistrictId, ",\n      #map .voterSlot.canJoin {\n        touch-action: none; /* a finger here takes voters instead of scrolling */\n      }\n      #map .district-").concat(appState.selectedDistrictId, " {\n        box-shadow: inset 0 0 0 calc(var(--cell) / 20) rgba(255, 255, 255, 0.75);\n      }\n    ");
-    styleText += "\n      .".concat(_data_assignable_class__WEBPACK_IMPORTED_MODULE_1__["default"], " {\n        background-image: none;\n        background-color: #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][appState.selectedDistrictId], ";\n      }\n    ");
+    styleText += "\n      #map .voterSlot.district-".concat(appState.selectedDistrictId, ",\n      #map .voterSlot.canJoin {\n        touch-action: none; /* a finger here takes voters instead of scrolling */\n      }\n      #map .district-").concat(appState.selectedDistrictId, " {\n        box-shadow: inset 0 0 0 calc(var(--cell) / 18) rgba(58, 134, 255, 0.55);\n      }\n    ");
+    styleText += "\n      .".concat(_data_assignable_class__WEBPACK_IMPORTED_MODULE_1__["default"], " {\n        background-image: none;\n        background-color: #fff6b0; /* preview: this voter can join */\n      }\n    ");
   }
   const oldStyleEl = $('.dynamicStyleEl');
   let newStyleEl = document.createElement('style');
@@ -1422,15 +1685,23 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
-/* harmony import */ var _style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style-renderers/cursor-style */ "./src/dynamic-styles/style-renderers/cursor-style.js");
+/* harmony import */ var _count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../count-logic/result-from-district-count */ "./src/count-logic/result-from-district-count.js");
+/* harmony import */ var _style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
+/* harmony import */ var _style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style-renderers/cursor-style */ "./src/dynamic-styles/style-renderers/cursor-style.js");
 
 
+
+
+// The arrow shows the selected district's fill (its majority's light color).
+const tintOf = (appState, distId) => {
+  const count = appState.districtCounts[distId];
+  return (_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__.DISTRICT_TINT[count ? (0,_count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_0__["default"])(count) : 'tie'] || '#ffffff').slice(1);
+};
 /* harmony default export */ __webpack_exports__["default"] = (($, appState) => {
   const emptyColor = 'ffffff';
-  const mainColor = appState.selectedDistrictId === null ? emptyColor : _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][appState.selectedDistrictId];
-  const secondColor = appState.hoveringOnSlot && appState.selectedDistrictId !== appState.hoveredDistrictId ? _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][appState.hoveredDistrictId] : null;
-  $('body').style.cursor = (0,_style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_1__["default"])(mainColor, secondColor);
+  const mainColor = appState.selectedDistrictId === null ? emptyColor : tintOf(appState, appState.selectedDistrictId);
+  const secondColor = appState.hoveringOnSlot && appState.selectedDistrictId !== appState.hoveredDistrictId ? tintOf(appState, appState.hoveredDistrictId) : null;
+  $('body').style.cursor = (0,_style_renderers_cursor_style__WEBPACK_IMPORTED_MODULE_2__["default"])(mainColor, secondColor);
 });
 
 /***/ }),
@@ -1462,14 +1733,27 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
-
-/* harmony default export */ __webpack_exports__["default"] = ((districtId, invalidHeadcount) => {
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "DISTRICT_TINT": function() { return /* binding */ DISTRICT_TINT; }
+/* harmony export */ });
+/*
+  Each district is filled with a very light version of the color of the party
+  winning it, or white when it's tied. The borders tell districts apart.
+  Districts that are the wrong size get red stripes over that fill.
+*/
+const DISTRICT_TINT = {
+  party0: '#fdebd5',
+  // light orange
+  party1: '#dcf0e0',
+  // light green
+  tie: '#ffffff'
+};
+/* harmony default export */ __webpack_exports__["default"] = ((districtId, invalidHeadcount, result) => {
+  const fill = DISTRICT_TINT[result] || DISTRICT_TINT.tie;
   if (invalidHeadcount) {
-    return "\n      .district-".concat(districtId, " {\n        background-image: repeating-linear-gradient(\n          -45deg,\n          #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][districtId], ",\n          #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][districtId], " 18.675px,\n          #f00 18.675px,\n          #f00 21.25px\n        );\n      }\n    ");
-  } else {
-    return "\n      .district-".concat(districtId, " {\n        background-color: #").concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][districtId], ";\n      }\n    ");
+    return "\n      .district-".concat(districtId, " {\n        background-image: repeating-linear-gradient(\n          -45deg,\n          ").concat(fill, ",\n          ").concat(fill, " 18.675px,\n          #f00 18.675px,\n          #f00 21.25px\n        );\n      }\n    ");
   }
+  return "\n      .district-".concat(districtId, " {\n        background-color: ").concat(fill, ";\n      }\n    ");
 });
 
 /***/ }),
@@ -1642,6 +1926,57 @@ const tryConvert = (slot, $, appState, mapConfig) => {
   (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
   return 'converted';
 };
+
+/*
+  Taps on touch screens (phones, tablets):
+  - one tap on a voter selects that voter's district (it never moves a voter,
+    so switching to the next district can't accidentally capture a voter);
+  - a double tap on a voter moves it into the district that was selected
+    before the double tap (the "manual capture");
+  - dragging from the selected district across neighbors still takes them.
+*/
+const DOUBLE_TAP_MS = 450;
+let lastTap = {
+  key: null,
+  at: 0
+};
+// the district a double tap captures for: the one selected before the player
+// switched to the tapped voter's district
+let captureFor = null;
+const touchTap = (slot, $, appState, mapConfig) => {
+  const key = slotKey(slot);
+  const now = Date.now();
+  const voterDistrict = slotDistrictId(slot);
+  const isDoubleTap = lastTap.key === key && now - lastTap.at < DOUBLE_TAP_MS;
+  const target = captureFor;
+  if (isDoubleTap && target !== null && target !== voterDistrict) {
+    lastTap = {
+      key: null,
+      at: 0
+    };
+    appState.selectedDistrictId = target;
+    const result = tryConvert(slot, $, appState, mapConfig);
+    if (result === 'no') {
+      (0,_render_show_message__WEBPACK_IMPORTED_MODULE_12__["default"])($, "That voter can't join District ".concat(target + 1, ". It must touch District ").concat(target + 1, ", ") + 'and moving it can\'t split its own district in two.');
+      (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
+    } else if (result === 'blocked') {
+      (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
+    }
+    return;
+  }
+
+  // single tap: select this voter's district, remembering the one selected
+  // before (if we're switching) as the district to capture for
+  lastTap = {
+    key,
+    at: now
+  };
+  if (appState.selectedDistrictId !== null && appState.selectedDistrictId !== voterDistrict) {
+    captureFor = appState.selectedDistrictId;
+  }
+  appState.selectedDistrictId = voterDistrict;
+  (0,_render_render_all__WEBPACK_IMPORTED_MODULE_7__["default"])($, appState, mapConfig);
+};
 const renderHover = (slot, e, $, appState, mapConfig) => {
   appState.hoveredDistrictId = slot ? slotDistrictId(slot) : null;
   const assignable = Boolean(slot) && canConvert(slot, appState, mapConfig);
@@ -1776,7 +2111,9 @@ const renderHover = (slot, e, $, appState, mapConfig) => {
         const moved = Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY);
         slot = moved < 40 ? document.querySelector("#map .voterSlot[data-voter-id=\"".concat(pointer.downVoterKey, "\"]")) : null;
       }
-      if (slot && slotKey(slot) === pointer.downVoterKey) {
+      if (slot && slotKey(slot) === pointer.downVoterKey && pointer.touch) {
+        touchTap(slot, $, appState, mapConfig);
+      } else if (slot && slotKey(slot) === pointer.downVoterKey) {
         const result = appState.selectedDistrictId === null ? 'no' : tryConvert(slot, $, appState, mapConfig);
         if (result === 'no') {
           // a plain click on a voter that can't join the selected district
@@ -2039,6 +2376,321 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
   return voters;
+});
+
+/***/ }),
+
+/***/ "./src/guide/majority-guide.js":
+/*!*************************************!*\
+  !*** ./src/guide/majority-guide.js ***!
+  \*************************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _render_renderers_voter_figure__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../render/renderers/voter-figure */ "./src/render/renderers/voter-figure.js");
+/* harmony import */ var _dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../dynamic-styles/style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
+/*
+  "How to get a majority": an animated guide shared by both editions.
+
+  The same 25 voters (15 Orange, 10 Green) are redrawn into 5 districts of 5.
+  Each lesson is a list of maps ("frames"); the guide animates from one map
+  to the next, labels every district with its score, and explains the move.
+  Any element with the class "openGuide" opens it.
+*/
+
+
+const N = 5;
+// Orange on the left three columns, Green on the right two
+const PARTY_AT = (r, c) => c < 3 ? 'party0' : 'party1';
+const MAPS = {
+  columns: [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]],
+  rows: [[0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [2, 2, 2, 2, 2], [3, 3, 3, 3, 3], [4, 4, 4, 4, 4]],
+  // halfway: one Orange district packed, Green spreads out of one landslide
+  halfway: [[2, 0, 0, 0, 4], [2, 2, 2, 0, 4], [2, 3, 3, 0, 4], [1, 1, 3, 3, 4], [1, 1, 1, 3, 4]],
+  // Green (40% of voters) wins 3 of 5
+  greenWins: [[2, 4, 4, 4, 4], [2, 2, 2, 0, 4], [2, 1, 0, 0, 0], [1, 1, 0, 3, 3], [1, 1, 3, 3, 3]]
+};
+const LESSONS = {
+  tour: {
+    label: 'Step by step',
+    frames: [{
+      map: 'columns',
+      title: 'Start',
+      text: '15 Orange and 10 Green voters, split into 5 districts of 5. Orange wins 3 to 2. ' + 'Green wins its two districts 5–0, so it wastes 2 extra votes in each.'
+    }, {
+      map: 'halfway',
+      title: 'Step 1: spread out your voters',
+      text: 'Move Green voters out of a landslide and into a district Green can win 3–2. ' + 'Meanwhile, Orange voters start getting squeezed together in the top left.'
+    }, {
+      map: 'greenWins',
+      title: 'Step 2: pack the other side',
+      text: 'Cram Orange voters into two districts it wins 5–0, then win the other three narrowly. ' + 'Green now wins 3 to 2 with only 40% of the votes.'
+    }]
+  },
+  packing: {
+    label: 'Packing',
+    frames: [{
+      map: 'columns',
+      title: 'Before',
+      text: 'A simple map: Orange wins 3 districts, Green wins 2.'
+    }, {
+      map: 'greenWins',
+      title: 'Packing',
+      text: 'Pack the other party into a few districts it wins by a landslide (here Orange wins two ' + 'districts 5–0). Every vote past the 3 it needed is wasted, and Green takes the other 3.'
+    }]
+  },
+  cracking: {
+    label: 'Cracking',
+    frames: [{
+      map: 'columns',
+      title: 'Before',
+      text: 'Green has 2 districts where its voters are together.'
+    }, {
+      map: 'rows',
+      title: 'Cracking',
+      text: 'Crack the other party: split its voters across every district so it is outnumbered ' + 'everywhere. Green has 2 voters in each district and loses all 5. Orange 5, Green 0.'
+    }]
+  },
+  wasted: {
+    label: 'Wasted votes',
+    frames: [{
+      map: 'columns',
+      title: 'Fair-ish map',
+      wasted: true,
+      text: 'A vote is "wasted" if it went to a loser, or to a winner beyond the 3 votes needed.'
+    }, {
+      map: 'greenWins',
+      title: 'Gerrymandered map',
+      wasted: true,
+      text: 'After packing Orange, Orange wastes far more votes than Green. A big gap in wasted ' + 'votes (the "efficiency gap") is one way courts and experts spot a gerrymander.'
+    }]
+  }
+};
+const districtScores = map => {
+  const scores = {};
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const d = map[r][c];
+      scores[d] = scores[d] || {
+        party0: 0,
+        party1: 0,
+        cells: []
+      };
+      scores[d][PARTY_AT(r, c)]++;
+      scores[d].cells.push([r, c]);
+    }
+  }
+  return scores;
+};
+const winnerOf = s => s.party0 > s.party1 ? 'party0' : s.party1 > s.party0 ? 'party1' : 'tie';
+const totals = map => {
+  const scores = districtScores(map);
+  const seats = {
+    party0: 0,
+    party1: 0
+  };
+  const wasted = {
+    party0: 0,
+    party1: 0
+  };
+  Object.values(scores).forEach(s => {
+    const w = winnerOf(s);
+    if (w === 'tie') {
+      return;
+    }
+    const loser = w === 'party0' ? 'party1' : 'party0';
+    seats[w]++;
+    const needed = Math.floor((s.party0 + s.party1) / 2) + 1;
+    wasted[w] += s[w] - needed;
+    wasted[loser] += s[loser];
+  });
+  return {
+    seats,
+    wasted,
+    scores
+  };
+};
+const MARKUP = "\n  <div class=\"guideCard\" role=\"dialog\" aria-label=\"How to get a majority\">\n    <div class=\"guideHead\">\n      <h2>How to get a majority</h2>\n      <button type=\"button\" class=\"guideClose\" aria-label=\"Close\">&times;</button>\n    </div>\n    <div class=\"guideTabs\">\n      ".concat(Object.entries(LESSONS).map(_ref => {
+  let _ref2 = _slicedToArray(_ref, 2),
+    key = _ref2[0],
+    l = _ref2[1];
+  return "<button type=\"button\" class=\"guideTab\" data-lesson=\"".concat(key, "\">").concat(l.label, "</button>");
+}).join(''), "\n    </div>\n    <div class=\"guideBody\">\n      <div class=\"guideBoard\"></div>\n      <div class=\"guideSide\">\n        <div class=\"guideStepTitle\"></div>\n        <div class=\"guideScore\"></div>\n        <p class=\"guideCaption\"></p>\n        <div class=\"guideControls\">\n          <button type=\"button\" class=\"guideBack\">&larr; Back</button>\n          <button type=\"button\" class=\"guidePlay\">Play</button>\n          <button type=\"button\" class=\"guideNext\">Next &rarr;</button>\n          <span class=\"guideDots\"></span>\n        </div>\n      </div>\n    </div>\n    <p class=\"guideNote\">Same 25 voters in every picture. Only the district lines change.</p>\n  </div>\n");
+/* harmony default export */ __webpack_exports__["default"] = (() => {
+  const overlay = document.createElement('div');
+  overlay.className = 'guideOverlay';
+  overlay.setAttribute('data-ui', '');
+  overlay.innerHTML = MARKUP;
+  document.body.appendChild(overlay);
+  const q = sel => overlay.querySelector(sel);
+  const board = q('.guideBoard');
+
+  // 25 cells that stay put, so color and border changes animate smoothly
+  const cells = [];
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'guideCell';
+      cell.innerHTML = "<div class=\"voterAffiliation ".concat(PARTY_AT(r, c), "\">").concat((0,_render_renderers_voter_figure__WEBPACK_IMPORTED_MODULE_0__["default"])(PARTY_AT(r, c)), "</div>");
+      board.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+  let lesson = 'tour';
+  let step = 0;
+  let playing = false;
+  let timer = null;
+  let shownMap = null;
+  const drawMap = map => {
+    const _totals = totals(map),
+      scores = _totals.scores;
+    board.querySelectorAll('.guideBadge').forEach(b => b.remove());
+    cells.forEach((cell, i) => {
+      const r = Math.floor(i / N);
+      const c = i % N;
+      const d = map[r][c];
+      const edge = (rr, cc) => rr < 0 || cc < 0 || rr >= N || cc >= N || map[rr][cc] !== d;
+      const line = isEdge => isEdge ? '3px solid #222' : '3px solid transparent';
+      cell.style.backgroundColor = _dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_1__.DISTRICT_TINT[winnerOf(scores[d])];
+      cell.style.borderTop = line(edge(r - 1, c));
+      cell.style.borderBottom = line(edge(r + 1, c));
+      cell.style.borderLeft = line(edge(r, c - 1));
+      cell.style.borderRight = line(edge(r, c + 1));
+    });
+    // a score badge in the middle of each district
+    Object.values(scores).forEach(s => {
+      const cr = s.cells.reduce((a, _ref3) => {
+        let _ref4 = _slicedToArray(_ref3, 1),
+          r = _ref4[0];
+        return a + r;
+      }, 0) / s.cells.length;
+      const cc = s.cells.reduce((a, _ref5) => {
+        let _ref6 = _slicedToArray(_ref5, 2),
+          c = _ref6[1];
+        return a + c;
+      }, 0) / s.cells.length;
+      const _s$cells$reduce = s.cells.reduce((best, cell) => Math.hypot(cell[0] - cr, cell[1] - cc) < Math.hypot(best[0] - cr, best[1] - cc) ? cell : best),
+        _s$cells$reduce2 = _slicedToArray(_s$cells$reduce, 2),
+        br = _s$cells$reduce2[0],
+        bc = _s$cells$reduce2[1];
+      const w = winnerOf(s);
+      const badge = document.createElement('span');
+      badge.className = "guideBadge ".concat(w, "Badge");
+      badge.textContent = w === 'party1' ? "".concat(s.party1, "\u2013").concat(s.party0) : "".concat(s.party0, "\u2013").concat(s.party1);
+      cells[br * N + bc].appendChild(badge);
+    });
+    shownMap = map;
+  };
+  const render = () => {
+    const frames = LESSONS[lesson].frames;
+    const frame = frames[step];
+    const map = MAPS[frame.map];
+    const _totals2 = totals(map),
+      seats = _totals2.seats,
+      wasted = _totals2.wasted;
+    drawMap(map);
+    q('.guideStepTitle').textContent = frame.title;
+    q('.guideScore').innerHTML = "\n      <span class=\"guideSeat party0Seat\">Orange <b>".concat(seats.party0, "</b></span>\n      <span class=\"guideSeat party1Seat\">Green <b>").concat(seats.party1, "</b></span>\n      ").concat(frame.wasted ? "<div class=\"guideWasted\">Wasted votes: Orange <b>".concat(wasted.party0, "</b>, Green <b>").concat(wasted.party1, "</b></div>") : '', "\n    ");
+    q('.guideCaption').textContent = frame.text;
+    q('.guideDots').innerHTML = frames.map((f, i) => "<span class=\"guideDot ".concat(i === step ? 'on' : '', "\"></span>")).join('');
+    q('.guideBack').disabled = step === 0;
+    q('.guideNext').disabled = step === frames.length - 1;
+    overlay.querySelectorAll('.guideTab').forEach(t => t.classList.toggle('on', t.dataset.lesson === lesson));
+    q('.guidePlay').textContent = playing ? 'Pause' : 'Play';
+  };
+  const stop = () => {
+    playing = false;
+    clearInterval(timer);
+    render();
+  };
+  const play = () => {
+    playing = true;
+    clearInterval(timer);
+    if (step === LESSONS[lesson].frames.length - 1) {
+      step = 0;
+      shownMap = null;
+    }
+    render();
+    timer = setInterval(() => {
+      const last = LESSONS[lesson].frames.length - 1;
+      step = step >= last ? 0 : step + 1;
+      render();
+    }, 3600);
+  };
+  const open = function () {
+    let which = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'tour';
+    lesson = which;
+    step = 0;
+    shownMap = null;
+    overlay.classList.add('open');
+    play();
+  };
+  const close = () => {
+    stop();
+    overlay.classList.remove('open');
+  };
+  document.addEventListener('click', e => {
+    const opener = e.target.closest('.openGuide');
+    if (opener) {
+      e.preventDefault();
+      open(opener.dataset.lesson || 'tour');
+      return;
+    }
+    if (!overlay.classList.contains('open')) {
+      return;
+    }
+    if (e.target === overlay || e.target.closest('.guideClose')) {
+      close();
+      return;
+    }
+    const tab = e.target.closest('.guideTab');
+    if (tab) {
+      lesson = tab.dataset.lesson;
+      step = 0;
+      shownMap = null;
+      play();
+      return;
+    }
+    if (e.target.closest('.guidePlay')) {
+      if (playing) {
+        stop();
+      } else {
+        play();
+      }
+      return;
+    }
+    if (e.target.closest('.guideBack')) {
+      stop();
+      step = Math.max(0, step - 1);
+      render();
+      return;
+    }
+    if (e.target.closest('.guideNext')) {
+      stop();
+      step = Math.min(LESSONS[lesson].frames.length - 1, step + 1);
+      render();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (!overlay.classList.contains('open')) {
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.stopPropagation();
+      close();
+    }
+    if (e.key === 'ArrowRight') {
+      q('.guideNext').click();
+    }
+    if (e.key === 'ArrowLeft') {
+      q('.guideBack').click();
+    }
+  }, true);
 });
 
 /***/ }),
@@ -2410,8 +3062,9 @@ const PARTY_NAMES = {
   const full = !invalid && total >= max;
   const status = invalid ? "<span class=\"lineBad\">".concat(total > max ? 'too big' : 'too small', ", not counted</span>") : result === 'tie' ? 'tied' : "".concat(PARTY_NAMES[result], " majority");
   const isSelected = distId === appState.selectedDistrictId;
+  const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   el.classList.toggle('selectedLine', isSelected);
-  el.innerHTML = "\n    <span class=\"lineSwatch district-".concat(distId, "\"></span>\n    <b>").concat(isSelected ? 'Adding voters to ' : '', "District ").concat(distId + 1, "</b>\n    <span class=\"lineItem\"><span class=\"legendDot party0\"></span>").concat(count.party0, "</span>\n    <span class=\"lineItem\"><span class=\"legendSquare party1\"></span>").concat(count.party1, "</span>\n    <span class=\"lineItem\">").concat(total, " voters <span class=\"lineRange\">(allowed ").concat(min, "\u2013").concat(max, ")</span>").concat(full ? ' <span class="lineBad">full</span>' : '', "</span>\n    <span class=\"lineItem\">").concat(status, "</span>\n  ");
+  el.innerHTML = "\n    <span class=\"lineSwatch district-".concat(distId, "\"></span>\n    <b>").concat(isSelected ? 'Adding voters to ' : '', "District ").concat(distId + 1, "</b>\n    <span class=\"lineItem\"><span class=\"legendDot party0\"></span>").concat(count.party0, "</span>\n    <span class=\"lineItem\"><span class=\"legendSquare party1\"></span>").concat(count.party1, "</span>\n    <span class=\"lineItem\">").concat(total, " voters <span class=\"lineRange\">(allowed ").concat(min, "\u2013").concat(max, ")</span>").concat(full ? ' <span class="lineBad">full</span>' : '', "</span>\n    <span class=\"lineItem\">").concat(status, "</span>\n    ").concat(isSelected && touch ? '<span class="lineItem lineTip">Double-tap an outlined voter to add it</span>' : '', "\n  ");
 });
 
 /***/ }),
@@ -2447,7 +3100,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "EXAMPLES": function() { return /* binding */ EXAMPLES; },
 /* harmony export */   "exampleHtml": function() { return /* binding */ exampleHtml; }
 /* harmony export */ });
-/* harmony import */ var _data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../data/dist-id-to-color */ "./src/data/dist-id-to-color.js");
+/* harmony import */ var _dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../dynamic-styles/style-renderers/district-styles */ "./src/dynamic-styles/style-renderers/district-styles.js");
 /* harmony import */ var _data_state_house_seats__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../data/state-house-seats */ "./src/data/state-house-seats.js");
 /* harmony import */ var _count_logic_result_from_district_count__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../count-logic/result-from-district-count */ "./src/count-logic/result-from-district-count.js");
 /* harmony import */ var _renderers_voter_figure__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./renderers/voter-figure */ "./src/render/renderers/voter-figure.js");
@@ -2495,7 +3148,7 @@ const exampleHtml = example => {
   d.forEach((row, r) => row.forEach((distId, c) => {
     const edge = (rr, cc) => rr < 0 || cc < 0 || rr > 4 || cc > 4 || d[rr][cc] !== distId;
     const border = isEdge => isEdge ? '3px solid #333' : '3px solid transparent';
-    const style = ["background-color: #".concat(_data_dist_id_to_color__WEBPACK_IMPORTED_MODULE_0__["default"][distId]), "border-top: ".concat(border(edge(r - 1, c))), "border-bottom: ".concat(border(edge(r + 1, c))), "border-left: ".concat(border(edge(r, c - 1))), "border-right: ".concat(border(edge(r, c + 1)))].join(';');
+    const style = ["background-color: ".concat(_dynamic_styles_style_renderers_district_styles__WEBPACK_IMPORTED_MODULE_0__.DISTRICT_TINT[winners[distId]]), "border-top: ".concat(border(edge(r - 1, c))), "border-bottom: ".concat(border(edge(r + 1, c))), "border-left: ".concat(border(edge(r, c - 1))), "border-right: ".concat(border(edge(r, c + 1)))].join(';');
     const party = EXAMPLE_PARTIES[r][c];
     const mark = winners[distId] === party ? ' majorityMark' : '';
     cells += "<div class=\"exampleCell\" style=\"".concat(style, "\"><div class=\"voterAffiliation ").concat(party).concat(mark, "\">").concat((0,_renderers_voter_figure__WEBPACK_IMPORTED_MODULE_3__["default"])(party), "</div></div>");
@@ -3368,6 +4021,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _render_fit_map_to_screen__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./render/fit-map-to-screen */ "./src/render/fit-map-to-screen.js");
 /* harmony import */ var _util_start__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./util/start */ "./src/util/start.js");
 /* harmony import */ var _util_error_banner__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./util/error-banner */ "./src/util/error-banner.js");
+/* harmony import */ var _guide_majority_guide__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./guide/majority-guide */ "./src/guide/majority-guide.js");
+
 
 
 
@@ -3382,6 +4037,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 (0,_util_error_banner__WEBPACK_IMPORTED_MODULE_12__["default"])();
+(0,_guide_majority_guide__WEBPACK_IMPORTED_MODULE_13__["default"])();
 const $ = document.querySelector.bind(document);
 const doUndo = () => {
   if ((0,_update_state_undo__WEBPACK_IMPORTED_MODULE_6__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"], $)) {

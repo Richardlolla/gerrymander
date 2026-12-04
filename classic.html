@@ -1223,6 +1223,56 @@ h2 {
   .guideBadge { animation: none; }
 }
 
+/* ---------- "more below" hint: a slim tab on the left edge ---------- */
+.scrollHint {
+  position: fixed;
+  left: 0;
+  bottom: 22px;
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 22px;
+  padding: 8px 0 7px;
+  border: 2px solid #fff;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: #ff4f8b;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.scrollHint.show {
+  display: flex;
+}
+
+.scrollHintArrow {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: bold;
+  animation: scrollHintBounce 1.2s ease-in-out infinite;
+}
+
+.scrollHintText {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@keyframes scrollHintBounce {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHintArrow { animation: none; }
+}
+
 </style>
     <style class="dynamicStyleEl"></style>
   </head>
@@ -1332,7 +1382,7 @@ h2 {
           href="http://www.stopgerrymandering.co/"
           >&larr; Back to Stop Gerrymandering</a
         >
-        <div class="versionLabel">Version 12 · Dec 3, 2026 · by Richard Lolla</div>
+        <div class="versionLabel">Version 13 · Dec 4, 2026 · by Richard Lolla</div>
         <div class="spacer"></div>
       </div>
       <div id="mapWrapper">
@@ -3891,6 +3941,58 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/util/scroll-hint.js":
+/*!*********************************!*\
+  !*** ./src/util/scroll-hint.js ***!
+  \*********************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// A bouncing arrow on the left edge that shows while there is more to see below.
+const scrollerNow = () => {
+  const screens = [...document.querySelectorAll('.screen')].filter(el => !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none');
+  return screens.length ? screens[screens.length - 1] : document.scrollingElement || document.documentElement;
+};
+/* harmony default export */ __webpack_exports__["default"] = (() => {
+  const hint = document.createElement('button');
+  hint.type = 'button';
+  hint.className = 'scrollHint';
+  hint.setAttribute('data-ui', '');
+  hint.setAttribute('aria-label', 'Scroll down for more');
+  hint.innerHTML = '<span class="scrollHintArrow">&#8595;</span><span class="scrollHintText">scroll</span><span class="scrollHintArrow">&#8595;</span>';
+  document.body.appendChild(hint);
+  let scroller = null;
+  const update = () => {
+    const now = scrollerNow();
+    if (now !== scroller) {
+      if (scroller && scroller !== document.scrollingElement) scroller.removeEventListener('scroll', update);
+      scroller = now;
+      if (scroller !== document.scrollingElement) scroller.addEventListener('scroll', update, {
+        passive: true
+      });
+    }
+    const guideOpen = document.querySelector('.guideOverlay.open') || [...document.querySelectorAll('.modal')].some(m => getComputedStyle(m).visibility === 'visible');
+    const below = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+    hint.classList.toggle('show', below > 40 && !guideOpen);
+  };
+  hint.addEventListener('click', () => {
+    const target = scroller === document.scrollingElement ? window : scroller;
+    target.scrollBy({
+      top: Math.round(window.innerHeight * 0.6),
+      behavior: 'smooth'
+    });
+  });
+  window.addEventListener('scroll', update, {
+    passive: true
+  });
+  window.addEventListener('resize', update);
+  document.addEventListener('click', () => setTimeout(update, 60), true);
+  setInterval(update, 800);
+  update();
+});
+
+/***/ }),
+
 /***/ "./src/util/shuffle.js":
 /*!*****************************!*\
   !*** ./src/util/shuffle.js ***!
@@ -4022,6 +4124,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _util_start__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./util/start */ "./src/util/start.js");
 /* harmony import */ var _util_error_banner__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./util/error-banner */ "./src/util/error-banner.js");
 /* harmony import */ var _guide_majority_guide__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./guide/majority-guide */ "./src/guide/majority-guide.js");
+/* harmony import */ var _util_scroll_hint__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./util/scroll-hint */ "./src/util/scroll-hint.js");
+
 
 
 
@@ -4038,6 +4142,7 @@ __webpack_require__.r(__webpack_exports__);
 
 (0,_util_error_banner__WEBPACK_IMPORTED_MODULE_12__["default"])();
 (0,_guide_majority_guide__WEBPACK_IMPORTED_MODULE_13__["default"])();
+(0,_util_scroll_hint__WEBPACK_IMPORTED_MODULE_14__["default"])();
 const $ = document.querySelector.bind(document);
 const doUndo = () => {
   if ((0,_update_state_undo__WEBPACK_IMPORTED_MODULE_6__["default"])(_data_initial_app_state__WEBPACK_IMPORTED_MODULE_1__["default"], _data_initial_map_config__WEBPACK_IMPORTED_MODULE_0__["default"], $)) {

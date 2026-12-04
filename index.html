@@ -1263,6 +1263,56 @@ h2 {
   .guideBadge { animation: none; }
 }
 
+/* ---------- "more below" hint: a slim tab on the left edge ---------- */
+.scrollHint {
+  position: fixed;
+  left: 0;
+  bottom: 22px;
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 22px;
+  padding: 8px 0 7px;
+  border: 2px solid #fff;
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+  background: #ff4f8b;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.scrollHint.show {
+  display: flex;
+}
+
+.scrollHintArrow {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: bold;
+  animation: scrollHintBounce 1.2s ease-in-out infinite;
+}
+
+.scrollHintText {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@keyframes scrollHintBounce {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHintArrow { animation: none; }
+}
+
 </style>
     <style>
 /*
@@ -2597,6 +2647,63 @@ h2 {
 .guideLinks { display: flex; flex-wrap: wrap; gap: 8px; }
 .arcade .hudButtons .guideButton { grid-column: 1 / -1; }
 
+/* ---------- title: "How it works" square in the top-right corner ---------- */
+#titleScreen .titleInner { position: relative; }
+.helpSquare {
+  position: absolute;
+  top: clamp(16px, 4vw, 56px);
+  right: max(5vw, 16px);
+  z-index: 3;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  font-family: "Bungee", sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.helpSquare span {
+  font-family: "Rubik", sans-serif;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 1.05;
+  margin-top: 3px;
+  text-align: center;
+}
+.helpSquare:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+@media (min-width: 801px) {
+  .helpSquare { right: 18px; top: 18px; }
+}
+
+/* ---------- phones: fit the title and all three main buttons on the first screen ---------- */
+@media (max-width: 800px) {
+  .titleInner { padding: 16px 16px 24px; align-items: flex-start; }
+  .logo { font-size: 40px; }
+  .logo span { text-shadow: 3px 3px 0 var(--pink); }
+  .tagline { font-size: 19px; margin: 8px 0 4px; }
+  .pitch { font-size: 15px; margin: 0 0 10px; line-height: 1.3; }
+  .titleText > .titleMap { margin: 0 0 14px; }
+  .titleMap { padding: 10px 10px 6px; border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); }
+  .titleMapGrid .exampleGrid {
+    grid-template-columns: repeat(5, 34px);
+    grid-template-rows: repeat(5, 34px);
+  }
+  .titleMapGrid .exampleCell { border-width: 3px !important; }
+  .titleMapCaption { font-size: 15px; margin-top: 6px; }
+  .menuButtons { gap: 10px; }
+  .menuButtons .bigButton { min-height: 50px; font-size: 19px; }
+  .rankCard { margin-top: 16px; }
+  .helpSquare { top: 16px; right: 16px; width: 58px; height: 58px; font-size: 24px; }
+}
+
 </style>
     <style class="dynamicStyleEl"></style>
   </head>
@@ -2604,6 +2711,7 @@ h2 {
     <!-- ============ TITLE ============ -->
     <section id="titleScreen" class="screen" data-ui>
       <div class="titleInner">
+        <button class="helpSquare" data-go="learn" aria-label="How it works" title="How it works">?<span>How it<br>works</span></button>
         <div class="titleText">
           <h1 class="logo">Gerry<span>mander</span></h1>
           <p class="tagline">Same voters. Different lines. <b>Different winner.</b></p>
@@ -2618,12 +2726,11 @@ h2 {
             <button class="bigButton" data-go="free">Free play</button>
             <div class="smallButtons">
               <button class="chip" data-go="badges">Badges <span class="badgeCount"></span></button>
-              <button class="chip" data-go="learn">How it works</button>
               <button class="chip openGuide">How to get a majority</button>
             </div>
           </div>
           <div class="rankCard"></div>
-          <p class="versionNote">Version 9 · Dec 3, 2026 · by Richard Lolla</p>
+          <p class="versionNote">Version 10 · Dec 4, 2026 · by Richard Lolla</p>
         </div>
       </div>
     </section>
@@ -5682,6 +5789,58 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/util/scroll-hint.js":
+/*!*********************************!*\
+  !*** ./src/util/scroll-hint.js ***!
+  \*********************************/
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// A bouncing arrow on the left edge that shows while there is more to see below.
+const scrollerNow = () => {
+  const screens = [...document.querySelectorAll('.screen')].filter(el => !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none');
+  return screens.length ? screens[screens.length - 1] : document.scrollingElement || document.documentElement;
+};
+/* harmony default export */ __webpack_exports__["default"] = (() => {
+  const hint = document.createElement('button');
+  hint.type = 'button';
+  hint.className = 'scrollHint';
+  hint.setAttribute('data-ui', '');
+  hint.setAttribute('aria-label', 'Scroll down for more');
+  hint.innerHTML = '<span class="scrollHintArrow">&#8595;</span><span class="scrollHintText">scroll</span><span class="scrollHintArrow">&#8595;</span>';
+  document.body.appendChild(hint);
+  let scroller = null;
+  const update = () => {
+    const now = scrollerNow();
+    if (now !== scroller) {
+      if (scroller && scroller !== document.scrollingElement) scroller.removeEventListener('scroll', update);
+      scroller = now;
+      if (scroller !== document.scrollingElement) scroller.addEventListener('scroll', update, {
+        passive: true
+      });
+    }
+    const guideOpen = document.querySelector('.guideOverlay.open') || [...document.querySelectorAll('.modal')].some(m => getComputedStyle(m).visibility === 'visible');
+    const below = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+    hint.classList.toggle('show', below > 40 && !guideOpen);
+  };
+  hint.addEventListener('click', () => {
+    const target = scroller === document.scrollingElement ? window : scroller;
+    target.scrollBy({
+      top: Math.round(window.innerHeight * 0.6),
+      behavior: 'smooth'
+    });
+  });
+  window.addEventListener('scroll', update, {
+    passive: true
+  });
+  window.addEventListener('resize', update);
+  document.addEventListener('click', () => setTimeout(update, 60), true);
+  setInterval(update, 800);
+  update();
+});
+
+/***/ }),
+
 /***/ "./src/util/shuffle.js":
 /*!*****************************!*\
   !*** ./src/util/shuffle.js ***!
@@ -5819,6 +5978,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _util_start__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ./util/start */ "./src/util/start.js");
 /* harmony import */ var _util_error_banner__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ./util/error-banner */ "./src/util/error-banner.js");
 /* harmony import */ var _guide_majority_guide__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ./guide/majority-guide */ "./src/guide/majority-guide.js");
+/* harmony import */ var _util_scroll_hint__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ./util/scroll-hint */ "./src/util/scroll-hint.js");
 function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -5849,8 +6009,10 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
 
 
 
+
 (0,_util_error_banner__WEBPACK_IMPORTED_MODULE_18__["default"])();
 (0,_guide_majority_guide__WEBPACK_IMPORTED_MODULE_19__["default"])();
+(0,_util_scroll_hint__WEBPACK_IMPORTED_MODULE_20__["default"])();
 const $ = document.querySelector.bind(document);
 const $$ = sel => [...document.querySelectorAll(sel)];
 const PARTY = {
